@@ -1,0 +1,189 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\images\\AOC_Logo.png",
+      "PackagePath": "staticwebassets\\images\\AOC_Logo.png"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\images\\licensed\\IMAGE_LICENSING.md",
+      "PackagePath": "staticwebassets\\images\\licensed\\IMAGE_LICENSING.md"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\images\\licensed\\cta-bg.jpg",
+      "PackagePath": "staticwebassets\\images\\licensed\\cta-bg.jpg"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\images\\licensed\\hero-bg.jpg",
+      "PackagePath": "staticwebassets\\images\\licensed\\hero-bg.jpg"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\images\\licensed\\sol-inventory.jpg",
+      "PackagePath": "staticwebassets\\images\\licensed\\sol-inventory.jpg"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\images\\licensed\\sol-order-process.jpg",
+      "PackagePath": "staticwebassets\\images\\licensed\\sol-order-process.jpg"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap.css"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\js\\bootstrap.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\bootstrap\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery-validation\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\additional-methods.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery-validation\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\additional-methods.min.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery-validation\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\jquery.validate.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery-validation\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\jquery.validate.min.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\jquery.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\jquery.min.js"
+    },
+    {
+      "Id": "D:\\Users\\jzhou@aocit.com\\Desktop\\AocITSolution\\aoc_web\\aoc_web\\wwwroot\\lib\\jquery\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\jquery.min.map"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.aoc_web.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.aoc_web.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.aoc_web.props",
+      "PackagePath": "build\\aoc_web.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.aoc_web.props",
+      "PackagePath": "buildMultiTargeting\\aoc_web.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.aoc_web.props",
+      "PackagePath": "buildTransitive\\aoc_web.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

@@ -1,0 +1,46 @@
+@model aoc_web.Models.Solution
+@{ var others = ViewBag.OtherSolutions as List<aoc_web.Models.Solution> ?? new(); }
+<section class="aoc-page-hero py-5 bg-light border-bottom">
+    <div class="container">
+        <p class="aoc-eyebrow"><a asp-controller="Solutions" asp-action="Index">Solutions</a></p>
+        <span class="badge bg-primary mb-2">@Model.Badge</span>
+        <h1 class="fw-bold">@Model.Title</h1>
+        <p class="lead text-muted">@Model.Excerpt</p>
+        <a class="btn btn-primary" asp-controller="Contact" asp-action="Index">Request a demo</a>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                @Html.Raw(Model.Body)
+                @if (Model.Features.Any())
+                {
+                    <h4 class="mt-4 mb-3">Key features</h4>
+                    <ul class="list-unstyled">
+                        @foreach (var f in Model.Features)
+                        {
+                            <li class="py-2 border-bottom"><span class="text-primary fw-bold me-2">&#10003;</span>@f</li>
+                        }
+                    </ul>
+                }
+            </div>
+            <div class="col-lg-4">
+                @(Html.Kendo().PanelBar()
+                    .Name("sol-sidebar")
+                    .ExpandMode(PanelBarExpandMode.Single)
+                    .Items(items => {
+                        items.Add().Text("Get a demo").Expanded(true).Content(
+                            "<div class='p-2'><p class='text-muted small'>See how this solution fits your workflow.</p><a class='btn btn-primary w-100' href='/Contact'>Request a demo</a></div>");
+                        if (others.Any())
+                        {
+                            var links = string.Concat(others.Select(s => $"<a class='d-block py-2 px-3 text-decoration-none border-bottom' href='/Solutions/Detail/{s.Slug}'><small class='text-muted d-block'>{s.Badge}</small>{s.Title}</a>"));
+                            items.Add().Text("Other solutions").Content($"<div class='p-1'>{links}</div>");
+                        }
+                    })
+                )
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts { @(Html.Kendo().DeferredScripts()) }

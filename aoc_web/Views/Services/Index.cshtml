@@ -1,0 +1,63 @@
+@model Dictionary<string, List<aoc_web.Models.Service>>
+@{
+    ViewData["Title"] = "Services";
+    var cats = Model.Keys.OrderBy(k => k).ToList();
+}
+
+<section class="aoc-page-hero py-5 bg-light border-bottom">
+    <div class="container">
+        <p class="aoc-eyebrow">What we offer</p>
+        <h1 class="fw-bold">I.T. Services</h1>
+        <p class="lead text-muted">From infrastructure to custom software, we cover the full technology stack.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        @(Html.Kendo().TabStrip()
+            .Name("service-tabs")
+            .Animation(a => a.Open(o => o.Fade(FadeDirection.In)))
+            .Items(tabs => {
+                foreach (var cat in cats)
+                {
+                    var html = new System.Text.StringBuilder();
+                    html.Append("<div class='row g-3 pt-3'>");
+                    foreach (var svc in Model[cat])
+                    {
+                        html.Append("<div class='col-12 col-sm-6 col-lg-4'>");
+                        var cardClass = cat switch
+                        {
+                            "Custom Software" => "aoc-service-card-custom",
+                            "QuickBooks" => "aoc-service-card-qb",
+                            "IT Services" => "aoc-service-card-it",
+                            "Cloud Services" => "aoc-service-card-cloud",
+                            "Integration Services" => "aoc-service-card-integration",
+                            _ => "aoc-service-card-custom"
+                        };
+                        html.Append($"<div class='card h-100 border-0 shadow-sm {cardClass}'>");
+                        html.Append($"<div class='card-body'><h5 class='card-title'>{svc.Title}</h5><p class='card-text text-muted small'>{svc.Excerpt}</p></div>");
+                        html.Append($"<div class='card-footer bg-transparent border-0'><a href='/Services/Detail/{svc.Slug}' class='btn btn-sm btn-outline-primary'>Learn more</a></div>");
+                        html.Append("</div></div>");
+                    }
+                    html.Append("</div>");
+                    tabs.Add().Text(cat).Content(html.ToString()).Selected(cat == cats.First());
+                }
+            })
+        )
+    </div>
+</section>
+
+<section class="aoc-cta-band py-4">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h4 class="text-white mb-0">Not sure which service you need?</h4>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-light" asp-controller="Contact" asp-action="Index">Talk to an expert</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts { @(Html.Kendo().DeferredScripts()) }

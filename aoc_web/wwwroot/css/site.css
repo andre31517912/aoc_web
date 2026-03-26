@@ -1,0 +1,453 @@
+/* ============================================================
+   AOC IT — site.css
+   Mobile-first. Bootstrap grid handles columns.
+   Custom styles for brand elements only.
+   ============================================================ */
+
+:root {
+  --aoc-blue:      #1D4ED8;
+  --aoc-blue-dark: #1E3A8A;
+  --aoc-blue-light:#EFF6FF;
+  --aoc-border:    #E5E7EB;
+  --aoc-text-muted:#6B7280;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.aoc-navbar {
+  background: #fff;
+  border-bottom: 1px solid var(--aoc-border);
+}
+
+.aoc-brand {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  text-decoration: none;
+}
+
+.aoc-logo-mark {
+  width: 32px; height: 32px;
+  background: var(--aoc-blue);
+  color: #fff;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 700;
+  flex-shrink: 0;
+}
+
+.aoc-brand-name {
+  font-weight: 600;
+  color: #111827;
+  font-size: 1.25rem;
+  /* hide full name on very small screens, show logo mark only */
+}
+
+@media (max-width: 400px) {
+  .aoc-brand-name { display: none; }
+}
+
+/* ── Eyebrow label ────────────────────────────────────────── */
+.aoc-eyebrow {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--aoc-blue);
+  margin-bottom: .5rem;
+}
+
+/* ── Hero ─────────────────────────────────────────────────── */
+/*.aoc-hero {
+  background: #F9FAFB;
+  border-bottom: 1px solid var(--aoc-border);
+  padding: 4rem 0;
+}*/
+.aoc-hero {
+    background: #F9FAFB;
+    background-image: url('/images/licensed/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--aoc-border);
+    padding: 4rem 0;
+}
+
+@media (max-width: 991px) {
+  .aoc-hero { padding: 2.5rem 0; }
+  .aoc-hero h1 { font-size: 1.875rem; }
+}
+
+/* ── Stat grid ────────────────────────────────────────────── */
+.aoc-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--aoc-blue);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.aoc-stat {
+  background: var(--aoc-blue);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.aoc-stat:nth-child(odd) { background: rgba(255,255,255,.1); }
+
+.aoc-stat-num   { font-size: 2rem; font-weight: 700; color: #fff; line-height: 1; }
+.aoc-stat-label { font-size: .8125rem; color: rgba(255,255,255,.7); margin-top: .25rem; }
+
+@media (max-width: 575px) {
+  .aoc-stat { padding: 1rem; }
+  .aoc-stat-num { font-size: 1.5rem; }
+}
+
+/* ── Tech partner badges ──────────────────────────────────── */
+.aoc-partner-badge {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--aoc-text-muted);
+  padding: .3rem .7rem;
+  border: 1px solid var(--aoc-border);
+  border-radius: 5px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .15s, color .15s;
+}
+.aoc-partner-badge:hover {
+  border-color: var(--aoc-blue);
+  color: var(--aoc-blue);
+}
+
+/* ── Stars ────────────────────────────────────────────────── */
+.aoc-stars { color: #F59E0B; font-size: .9375rem; }
+
+/* ── CTA band ─────────────────────────────────────────────── */
+/*.aoc-cta-band { background: var(--aoc-blue); }*/
+.aoc-cta-band {
+    background: #F9FAFB;
+    background-image: url('/images/licensed/cta-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--aoc-border);
+    padding: 4rem 0;
+}
+
+/* ── Page hero (sub-pages) ────────────────────────────────── */
+.aoc-page-hero { background: #F9FAFB; border-bottom: 1px solid var(--aoc-border); }
+.aoc-page-hero a { color: var(--aoc-blue); }
+
+@media (max-width: 767px) {
+  .aoc-page-hero { padding-top: 2rem; padding-bottom: 2rem; }
+  .aoc-page-hero h1 { font-size: 1.625rem; }
+}
+
+/* ── Article summary pull-quote ───────────────────────────── */
+.aoc-article-summary {
+  border-left: 3px solid var(--aoc-blue);
+  padding-left: 1rem;
+  font-size: 1.0625rem;
+  color: var(--aoc-text-muted);
+}
+
+/* ── Admin sidebar nav ────────────────────────────────────── */
+.aoc-admin-body { background: #F3F4F6; }
+
+.aoc-admin-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.aoc-admin-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #111827;
+  color: #D1D5DB;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.aoc-admin-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-weight: 600;
+  font-size: .9375rem;
+  color: #fff;
+}
+
+.aoc-admin-sidebar__menu {
+  list-style: none;
+  padding: .5rem 0;
+  margin: 0;
+  flex: 1;
+}
+
+.aoc-admin-sidebar__menu li a {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  padding: .625rem 1rem;
+  font-size: .875rem;
+  color: #9CA3AF;
+  text-decoration: none;
+  transition: background .12s, color .12s;
+}
+
+.aoc-admin-sidebar__menu li a:hover { background: rgba(255,255,255,.06); color: #fff; }
+.aoc-admin-sidebar__menu li a.active { background: rgba(29,78,216,.35); color: #93C5FD; border-left: 3px solid var(--aoc-blue); }
+
+.aoc-admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.aoc-admin-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--aoc-border);
+  padding: 1rem 1.5rem;
+}
+
+.aoc-admin-content { padding: 1.5rem; flex: 1; }
+
+.aoc-admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.aoc-admin-stat {
+  background: #fff;
+  border: 1px solid var(--aoc-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.aoc-admin-stat--alert { border-color: #FCA5A5; background: #FFF5F5; }
+.aoc-admin-stat__num   { font-size: 2rem; font-weight: 700; color: #111827; line-height: 1; display: block; }
+.aoc-admin-stat--alert .aoc-admin-stat__num { color: #B91C1C; }
+.aoc-admin-stat__label { font-size: .8125rem; color: var(--aoc-text-muted); }
+.aoc-admin-stat__link  { font-size: .8125rem; color: var(--aoc-blue); font-weight: 500; display: block; margin-top: .5rem; text-decoration: none; }
+
+/* ── Footer ───────────────────────────────────────────────── */
+.aoc-footer {
+  background: #F9FAFB;
+  border-top: 1px solid var(--aoc-border);
+  padding: 3rem 0 1.5rem;
+}
+
+.aoc-footer a { color: var(--aoc-text-muted); text-decoration: none; display: block; margin-bottom: .375rem; line-height: 1.6; }
+.aoc-footer a:hover { color: var(--aoc-blue); }
+
+.aoc-footer-social { display: flex; gap: .5rem; margin-top: .75rem; flex-wrap: wrap; }
+.aoc-footer-social a {
+  display: inline-block;
+  font-size: .75rem; font-weight: 700;
+  padding: .25rem .5rem;
+  border: 1px solid var(--aoc-border);
+  border-radius: 4px;
+  margin-bottom: 0;
+}
+
+.aoc-solution-card {
+    position: relative;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    border: none !important;
+    overflow: hidden;
+    min-height: 420px;
+}
+
+    /* Dark overlay so text stays readable over the photo */
+    .aoc-solution-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.52);
+        z-index: 0;
+    }
+
+    /* Push all card content above the overlay */
+    .aoc-solution-card .card-body {
+        position: relative;
+        z-index: 1;
+        padding: 2rem 1.5rem 1rem;
+        margin-top: auto;
+    }
+
+    .aoc-solution-card .card-footer {
+        position: relative;
+        z-index: 1;
+        padding: 0 1.5rem 1.5rem;
+        background: transparent;
+        border: none;
+    }
+
+    /* Text colors — white on dark overlay */
+    .aoc-solution-card .card-title {
+        color: #fff;
+    }
+
+    .aoc-solution-card .card-text {
+        color: #d4d4d4;
+        font-weight: 500;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    }
+
+    .aoc-solution-card .badge {
+        background: rgba(255,255,255,0.2) !important;
+        color: #fff;
+    }
+
+    .aoc-solution-card .btn {
+        border-color: #fff;
+        color: #fff;
+    }
+
+        .aoc-solution-card .btn:hover {
+            background: #fff;
+            color: var(--aoc-blue);
+        }
+
+/* One image per card */
+.aoc-solution-card-1 {
+    background-image: url('/images/licensed/sol-order-process.jpg');
+}
+
+.aoc-solution-card-2 {
+    background-image: url('/images/licensed/sol-inventory.jpg');
+}
+
+/*.aoc-service-card-custom {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE !important;
+}*/
+/* blue   - Custom Software */
+/*.aoc-service-card-qb {
+    background: #F0FDF4;
+    border: 1px solid #A7F3D0 !important;
+}*/
+/* green  - QuickBooks */
+/*.aoc-service-card-it {
+    background: #FFF7ED;
+    border: 1px solid #FED7AA !important;
+}*/
+/* amber  - IT Services */
+/*.aoc-service-card-cloud {
+    background: #F5F3FF;
+    border: 1px solid #DDD6FE !important;
+}*/
+/* purple - Cloud */
+/*.aoc-service-card-integration {
+    background: #FFF1F2;
+    border: 1px solid #FECDD3 !important;
+}*/
+/* rose - Integration */
+.aoc-service-card {
+    position: relative;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    border: none !important;
+    overflow: hidden;
+    min-height: 280px;
+}
+
+    /* Dark overlay for text readability */
+    .aoc-service-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.52);
+        z-index: 0;
+    }
+
+    /* Push content above overlay */
+    .aoc-service-card .card-body {
+        position: relative;
+        z-index: 1;
+        padding: 1.5rem 1.5rem 1rem;
+        margin-top: auto;
+    }
+
+    .aoc-service-card .card-footer {
+        position: relative;
+        z-index: 1;
+        padding: 0 1.5rem 1.5rem;
+        background: transparent;
+        border: none;
+    }
+
+    /* Text colors */
+    .aoc-service-card .card-title {
+        color: #fff;
+    }
+
+    .aoc-service-card .card-text {
+        color: #fff;
+        font-weight: 500;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    }
+
+    .aoc-service-card .btn {
+        border-color: #fff;
+        color: #fff;
+    }
+
+        .aoc-service-card .btn:hover {
+            background: #fff;
+            color: var(--aoc-blue);
+        }
+
+/* One image per category */
+.aoc-service-card-custom {
+    background-image: url('/images/licensed/svc-custom-software.jpg');
+}
+
+.aoc-service-card-qb {
+    background-image: url('/images/licensed/svc-quickbooks.jpg');
+}
+
+.aoc-service-card-it {
+    background-image: url('/images/licensed/svc-it-services.jpg');
+}
+
+.aoc-service-card-cloud {
+    background-image: url('/images/licensed/svc-cloud-services.jpg');
+}
+
+.aoc-service-card-integration {
+    background-image: url('/images/licensed/svc-integration.jpg');
+}
+
+
+
+/* ── Responsive tweaks ────────────────────────────────────── */
+
+/* Touch targets: make buttons minimum 44px tall on mobile */
+@media (max-width: 767px) {
+  .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .btn-sm { min-height: 36px; }
+}
+
+/* Admin: collapse sidebar on mobile */
+@media (max-width: 900px) {
+  .aoc-admin-sidebar  { display: none; }
+  .aoc-admin-stats    { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 575px) {
+  .aoc-admin-stats    { grid-template-columns: 1fr; }
+  .aoc-admin-content  { padding: 1rem; }
+}
+
+/* Contact page: stack on mobile */
+@media (max-width: 767px) {
+  .aoc-hero .lead { font-size: 1rem; }
+}

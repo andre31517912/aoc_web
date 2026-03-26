@@ -1,0 +1,62 @@
+@{ ViewData["Title"] = "About Us"; }
+<section class="aoc-page-hero py-5 bg-light border-bottom">
+    <div class="container"><p class="aoc-eyebrow">Since 1987</p><h1 class="fw-bold">About Alpha &amp; Omega Computer</h1></div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-8">
+                <p class="aoc-eyebrow">Our mission</p>
+                <h2 class="fw-bold">Maximizing Your Productivity &amp; Profitability</h2>
+                <p>For over 35 years, Alpha and Omega Computer has been developing software and providing I.T. solutions for small, medium, and enterprise-level businesses. Our mission is to deliver the latest technology, consulting, software, and services as a highly cost-effective solution.</p>
+                <p>Each member of our team possesses a mix of professional experience, education, and technological expertise which allows us to tackle a wide range of technology challenges across manufacturing, wholesale, retail, pharmaceutical, and many other sectors.</p>
+                <a class="btn btn-primary" asp-controller="Contact" asp-action="Index">Work with us</a>
+            </div>
+            <div class="col-lg-4">
+                <div class="row g-3">
+                    @foreach (var item in new[] { ("1987","Year founded"), ("35+","Years in business"), ("500+","Clients served"), ("LA","Greater Los Angeles") })
+                    {
+                        <div class="col-6">
+                            <div class="card border-0 bg-light text-center p-3">
+                                <span class="fw-bold text-primary fs-3">@item.Item1</span>
+                                <small class="text-muted">@item.Item2</small>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-5 bg-light">
+    <div class="container">
+        <p class="aoc-eyebrow">Industries we serve</p>
+        <h2 class="fw-bold mb-4">Proven Across Multiple Sectors</h2>
+        <div class="row g-3">
+            @foreach (var i in new[] {
+                ("Manufacturing","Production lines, MRP integrations, inventory management."),
+                ("Wholesale","Order management, barcode warehousing, QuickBooks integration."),
+                ("Retail","POS integrations, e-commerce automation, multi-channel fulfillment."),
+                ("Pharmaceutical","Compliance-aware software, inventory tracking, secure data management."),
+                ("Agriculture","Field-to-distribution tracking, custom reporting, operations scheduling."),
+                ("Professional Services","CRM integrations, billing automation, managed IT and cloud services.")
+            })
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@i.Item1</h5>
+                            <p class="card-text text-muted small">@i.Item2</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="aoc-cta-band py-4">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <h4 class="text-white mb-0">See what our clients say</h4>
+        <a class="btn btn-light" asp-controller="About" asp-action="Reviews">Read client reviews</a>
+    </div>
+</section>

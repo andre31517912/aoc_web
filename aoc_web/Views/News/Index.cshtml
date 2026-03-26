@@ -1,0 +1,35 @@
+@model List<aoc_web.Models.NewsArticle>
+@{ ViewData["Title"] = "Newsroom"; }
+<section class="aoc-page-hero py-5 bg-light border-bottom">
+    <div class="container"><p class="aoc-eyebrow">AOC Newsroom</p><h1 class="fw-bold">Articles &amp; Press Releases</h1></div>
+</section>
+<section class="py-5">
+    <div class="container">
+        @if (!Model.Any())
+        {
+            <p class="text-muted">No articles published yet.</p>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var a in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                @if (a.PublishedAt.HasValue) { <small class="text-muted d-block mb-1">@a.PublishedAt.Value.ToString("MMMM d, yyyy")</small> }
+                                <h5 class="card-title">
+                                    <a asp-controller="News" asp-action="Article" asp-route-slug="@a.Slug" class="text-decoration-none text-dark">@a.Title</a>
+                                </h5>
+                                <p class="card-text text-muted small">@a.Summary</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0">
+                                <a asp-controller="News" asp-action="Article" asp-route-slug="@a.Slug" class="btn btn-sm btn-outline-primary">Read more</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

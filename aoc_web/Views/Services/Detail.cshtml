@@ -1,0 +1,33 @@
+@model aoc_web.Models.Service
+@{ var related = ViewBag.Related as List<aoc_web.Models.Service> ?? new(); }
+<section class="aoc-page-hero py-5 bg-light border-bottom">
+    <div class="container">
+        <p class="aoc-eyebrow"><a asp-controller="Services" asp-action="Index">Services</a> &rsaquo; @Model.Category</p>
+        <h1 class="fw-bold">@Model.Title</h1>
+        <p class="lead text-muted">@Model.Excerpt</p>
+        <a class="btn btn-primary" asp-controller="Contact" asp-action="Index">Get started</a>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">@Html.Raw(Model.Body)</div>
+            <div class="col-lg-4">
+                @(Html.Kendo().PanelBar()
+                    .Name("service-sidebar")
+                    .ExpandMode(PanelBarExpandMode.Single)
+                    .Items(items => {
+                        items.Add().Text("Request this service").Expanded(true).Content(
+                            "<div class='p-2'><p class='text-muted small'>Get in touch and we will build a plan for your business.</p><a class='btn btn-primary w-100' href='/Contact'>Contact us</a></div>");
+                        if (related.Any())
+                        {
+                            var links = string.Concat(related.Select(r => $"<a class='d-block py-2 px-3 text-decoration-none border-bottom' href='/Services/Detail/{r.Slug}'>{r.Title}</a>"));
+                            items.Add().Text("Related services").Content($"<div class='p-1'>{links}</div>");
+                        }
+                    })
+                )
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts { @(Html.Kendo().DeferredScripts()) }

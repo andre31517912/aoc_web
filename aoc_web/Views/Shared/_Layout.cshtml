@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] != null ? $"{ViewData["Title"]} - AOC IT" : "AOC IT | Alpha & Omega Computer")</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css" asp-append-version="true" />
+    <link href="https://kendo.cdn.telerik.com/themes/12.0.0/default/default-ocean-blue.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg aoc-navbar">
+    <div class="container">
+        @* <a class="navbar-brand aoc-brand" asp-controller="Home" asp-action="Index">
+            <span class="aoc-logo-mark">AOC</span>
+            <span class="aoc-brand-name">Alpha &amp; Omega Computer</span>
+        </a> *@
+        <a class="navbar-brand aoc-brand" asp-controller="Home" asp-action="Index">
+            <img src="~/images/AOC_Logo.png" alt="Alpha & Omega Computer" height="80" />
+                <span class="aoc-brand-name">Alpha &amp; Omega Computer</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">About</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-controller="About" asp-action="Index">About Us</a></li>
+                        <li><a class="dropdown-item" asp-controller="About" asp-action="Reviews">Reviews</a></li>
+                        @* <li><a class="dropdown-item" asp-controller="News"  asp-action="Index">Newsroom</a></li> *@
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Solutions</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-controller="Solutions" asp-action="Detail" asp-route-slug="order-process-lite">Order Process Lite</a></li>
+                        @* <li><a class="dropdown-item" asp-controller="Solutions" asp-action="Detail" asp-route-slug="daily-365">Daily 365</a></li> *@
+                        <li><a class="dropdown-item" asp-controller="Solutions" asp-action="Detail" asp-route-slug="inventory-barcode-solution">Inventory Barcode</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Services</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-controller="Services" asp-action="Detail" asp-route-slug="custom-software-development">Custom Software</a></li>
+                        <li><a class="dropdown-item" asp-controller="Services" asp-action="Detail" asp-route-slug="quickbooks-consulting">QuickBooks</a></li>
+                        <li><a class="dropdown-item" asp-controller="Services" asp-action="Detail" asp-route-slug="managed-it-services">Managed IT</a></li>
+                        <li><a class="dropdown-item" asp-controller="Services" asp-action="Detail" asp-route-slug="amazon-web-services">Cloud / AWS</a></li>
+                        <li><a class="dropdown-item" asp-controller="Services" asp-action="Index">All Services</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Contact" asp-action="Index">Contact</a>
+                </li>
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-primary btn-sm" asp-controller="Contact" asp-action="Index">Free Consult</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+    @RenderBody()
+</main>
+
+<footer class="aoc-footer mt-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="aoc-brand mb-3">
+                    <span class="aoc-logo-mark">AOC</span>
+                    <span class="aoc-brand-name">Alpha &amp; Omega Computer</span>
+                </div>
+                <p class="text-muted small">Serving Greater Los Angeles since 1987.</p>
+                <div class="aoc-footer-social">
+                   @*  <a href="https://twitter.com/ComputersOmega" target="_blank">TW</a>
+                    <a href="https://www.facebook.com/AOCITUSA/" target="_blank">FB</a>
+                    <a href="https://www.linkedin.com/company/aocusa" target="_blank">LI</a>
+                    <a href="https://www.instagram.com/aocusa626/" target="_blank">IG</a> *@
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="fw-semibold mb-3">Company</h6>
+                <ul class="list-unstyled small">
+                    <li><a asp-controller="About"   asp-action="Index">About Us</a></li>
+                    <li><a asp-controller="About"   asp-action="Reviews">Reviews</a></li>
+                    @* <li><a asp-controller="News"    asp-action="Index">Newsroom</a></li> *@
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h6 class="fw-semibold mb-3">Services</h6>
+                <ul class="list-unstyled small">
+                    <li><a asp-controller="Services" asp-action="Detail" asp-route-slug="custom-software-development">Custom Software</a></li>
+                    <li><a asp-controller="Services" asp-action="Detail" asp-route-slug="quickbooks-consulting">QuickBooks</a></li>
+                    <li><a asp-controller="Services" asp-action="Detail" asp-route-slug="managed-it-services">Managed IT</a></li>
+                    <li><a asp-controller="Services" asp-action="Index">All Services</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h6 class="fw-semibold mb-3">Solutions</h6>
+                <ul class="list-unstyled small">
+                    <li><a asp-controller="Solutions" asp-action="Detail" asp-route-slug="order-process-lite">Order Process Lite</a></li>
+                   @*  <li><a asp-controller="Solutions" asp-action="Detail" asp-route-slug="daily-365">Daily 365</a></li> *@
+                    <li><a asp-controller="Solutions" asp-action="Detail" asp-route-slug="inventory-barcode-solution">Inventory Barcode</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4" />
+        <div class="d-flex flex-wrap justify-content-between align-items-center">
+            <small class="text-muted">&copy; @DateTime.Now.Year Alpha &amp; Omega Computer. All rights reserved.</small>
+            <small class="text-muted">
+                <span class="badge bg-success me-1">&#10003;</span>All images licensed CC0 or rendered as code
+            </small>
+        </div>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/jquery.min.js"></script>
+<script src="~/lib/bootstrap/js/bootstrap.bundle.js"></script>
+<script src="https://unpkg.com/jszip/dist/jszip.min.js"></script>
+<script src="https://cdn.kendostatic.com/2026.1.212/js/kendo.all.min.js"></script>
+<script src="https://cdn.kendostatic.com/2026.1.212/js/kendo.aspnetmvc.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+@(Html.Kendo().DeferredScriptFile())
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

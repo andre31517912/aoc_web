@@ -1,0 +1,159 @@
+@model aoc_web.Controllers.HomeViewModel
+@{ ViewData["Title"] = "Home"; }
+
+<!-- HERO -->
+<section class="aoc-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <p class="aoc-eyebrow">Since 1987 &middot; Servicing the Greater Los Angeles Area</p>
+                <h1 class="display-5 fw-bold mb-3">I.T. Solutions Built for Your Business</h1>
+                <p class="lead text-muted mb-4">Custom software, QuickBooks consulting, managed IT, and cloud services — delivered by a team with 35+ years of experience.</p>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a class="btn btn-primary btn-lg" asp-controller="Services" asp-action="Index">Explore Services</a>
+                    <a class="btn btn-outline-secondary btn-lg" asp-controller="Solutions" asp-action="Index">View Solutions</a>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-4 mt-lg-0">
+                <div class="aoc-stat-grid">
+                    <div class="aoc-stat"><span class="aoc-stat-num">@(DateTime.Now.Year - 1987)+</span><span class="aoc-stat-label">Years in business</span></div>
+                    <div class="aoc-stat"><span class="aoc-stat-num">500+</span><span class="aoc-stat-label">Clients served</span></div>
+                    <div class="aoc-stat"><span class="aoc-stat-num">100%</span><span class="aoc-stat-label">US-based support</span></div>
+                    <div class="aoc-stat"><span class="aoc-stat-num">360°</span><span class="aoc-stat-label">IT coverage</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECH PARTNERS -->
+@if (Model.TechPartners.Any())
+{
+    <section class="py-3 border-top border-bottom bg-white">
+        <div class="container">
+            <p class="small text-muted text-uppercase fw-semibold mb-2" style="letter-spacing:.06em;">Technology partners</p>
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var p in Model.TechPartners)
+                {
+                    <a href="@p.WebsiteUrl" target="_blank" rel="noopener" class="aoc-partner-badge">@p.Name</a>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- SERVICES — responsive Bootstrap grid, no TileLayout -->
+<section class="py-5">
+    <div class="container">
+        <p class="aoc-eyebrow">What we do</p>
+        <h2 class="fw-bold mb-4">Comprehensive I.T. Services</h2>
+        <div class="row g-3">
+            @foreach (var svc in Model.Services)
+            {
+                var svcClass = svc.Category switch
+                {
+                    "Custom Software" => "aoc-service-card-custom",
+                    "QuickBooks" => "aoc-service-card-qb",
+                    "IT Services" => "aoc-service-card-it",
+                    "Cloud Services" => "aoc-service-card-cloud",
+                    "Integration Services" => "aoc-service-card-integration",
+                    _ => "aoc-service-card-custom"
+                };
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm aoc-service-card @svcClass" style="min-height:280px;">
+                        <div class="card-body">
+                            <h5 class="card-title">@svc.Title</h5>
+                            <p class="card-text">@svc.Excerpt</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a asp-controller="Services" asp-action="Detail" asp-route-slug="@svc.Slug"
+                               class="btn btn-sm btn-outline-primary">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="mt-4">
+            <a class="btn btn-outline-primary" asp-controller="Services" asp-action="Index">View all services</a>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <p class="aoc-eyebrow">AOC Products</p>
+        <h2 class="fw-bold mb-4">Our Proprietary Solutions</h2>
+        <div class="row g-3">
+            @{
+                int solIndex = 0;
+            }
+            @foreach (var sol in Model.Solutions)
+            {
+                solIndex++;
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm aoc-solution-card aoc-solution-card-@solIndex" style="min-height:420px;">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">@sol.Badge</span>
+                            <h5 class="card-title">@sol.Title</h5>
+                            <p class="card-text">@sol.Excerpt</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a asp-controller="Solutions" asp-action="Detail" asp-route-slug="@sol.Slug"
+                               class="btn btn-sm btn-outline-primary">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+@if (Model.FeaturedTestimonials.Any())
+{
+    <section class="py-5">
+        <div class="container">
+            <p class="aoc-eyebrow">Client reviews</p>
+            <h2 class="fw-bold mb-4">What our clients say</h2>
+            <div class="row g-3">
+                @foreach (var t in Model.FeaturedTestimonials)
+                {
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 border-0 bg-light">
+                            <div class="card-body">
+                                <div class="aoc-stars mb-2">@string.Concat(Enumerable.Repeat("★", t.Rating))</div>
+                                <blockquote class="mb-3 fst-italic text-muted small">"@t.Quote"</blockquote>
+                                <footer>
+                                    <strong class="d-block">@t.ClientName</strong>
+                                    @if (!string.IsNullOrEmpty(t.Industry))
+                                    {
+                                        <small class="text-muted">@t.Industry</small>
+                                    }
+                                </footer>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="mt-3">
+                <a class="btn btn-outline-primary" asp-controller="About" asp-action="Reviews">Read all reviews</a>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- CTA BAND -->
+<section class="aoc-cta-band py-5">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h2 class="text-white fw-bold mb-1">Ready to modernize your I.T. infrastructure?</h2>
+                <p class="text-white-70 mb-0">Book a free consultation &mdash; no commitment required.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-light btn-lg" asp-controller="Contact" asp-action="Index">Schedule a Free Consult</a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,38 @@
+@model aoc_web.Models.NewsArticle
+@{ var recent = ViewBag.Recent as List<aoc_web.Models.NewsArticle> ?? new(); }
+<section class="aoc-page-hero py-5 bg-light border-bottom">
+    <div class="container">
+        <p class="aoc-eyebrow"><a asp-controller="News" asp-action="Index">Newsroom</a></p>
+        @if (Model.PublishedAt.HasValue) { <small class="text-muted">@Model.PublishedAt.Value.ToString("MMMM d, yyyy")</small> }
+        <h1 class="fw-bold mt-1">@Model.Title</h1>
+        @if (!string.IsNullOrEmpty(Model.Author)) { <p class="text-muted">By @Model.Author</p> }
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <p class="lead text-muted border-start border-primary border-3 ps-3">@Model.Summary</p>
+                <hr />
+                @Html.Raw(Model.Body)
+            </div>
+            <div class="col-lg-4">
+                @if (recent.Any())
+                {
+                    <h6 class="text-muted text-uppercase fw-bold small mb-3" style="letter-spacing:.06em;">Recent articles</h6>
+                    @foreach (var a in recent)
+                    {
+                        <a asp-controller="News" asp-action="Article" asp-route-slug="@a.Slug"
+                           class="d-block text-decoration-none text-dark border-bottom pb-2 mb-2">
+                            @if (a.PublishedAt.HasValue) { <small class="text-muted d-block">@a.PublishedAt.Value.ToString("MMM d, yyyy")</small> }
+                            @a.Title
+                        </a>
+                    }
+                }
+                <div class="mt-4">
+                    <a class="btn btn-primary w-100" asp-controller="Contact" asp-action="Index">Contact us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
