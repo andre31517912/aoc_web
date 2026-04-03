@@ -1,6 +1,6 @@
 @model aoc_web.Models.ContactSubmission
 @{ ViewData["Title"] = "Contact Us"; }
-<section class="aoc-page-hero py-5 bg-light border-bottom">
+<section class="aoc-page-hero aoc-page-hero-contact py-0 border-bottom">
     <div class="container"><p class="aoc-eyebrow">Get in touch</p><h1 class="fw-bold">Contact Us</h1></div>
 </section>
 <section class="py-5">
@@ -11,9 +11,21 @@
                 {
                     <div class="alert alert-success">&#10003; @TempData["Success"]</div>
                 }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                }
+
                 <h4 class="mb-4">Send us a message</h4>
                 <form method="post" asp-action="Submit" asp-controller="Contact">
                     @Html.AntiForgeryToken()
+                    <!-- Honeypot — hidden from real users, bots fill it in -->
+                    <div style="display:none !important;" aria-hidden="true">
+                        <input type="text" name="Website" tabindex="-1" autocomplete="off" />
+                    </div>
+                    <input type="hidden" name="FormLoadTime"
+                           value="@DateTimeOffset.UtcNow.ToUnixTimeSeconds()" />
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Full name <span class="text-danger">*</span></label>

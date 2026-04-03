@@ -6,7 +6,7 @@ namespace aoc_web.Models
     [Table("Services")]
     public class Service
     {
-        [Key] public uint Id { get; set; }
+        [Key] public int Id { get; set; }
         [Required, MaxLength(100)] public string Slug { get; set; } = string.Empty;
         [Required, MaxLength(200)] public string Title { get; set; } = string.Empty;
         [Required, MaxLength(500)] public string Excerpt { get; set; } = string.Empty;
@@ -21,7 +21,7 @@ namespace aoc_web.Models
     [Table("Solutions")]
     public class Solution
     {
-        [Key] public uint Id { get; set; }
+        [Key] public int Id { get; set; }
         [Required, MaxLength(100)] public string Slug { get; set; } = string.Empty;
         [Required, MaxLength(200)] public string Title { get; set; } = string.Empty;
         [Required, MaxLength(80)]  public string Badge { get; set; } = string.Empty;
@@ -47,7 +47,7 @@ namespace aoc_web.Models
     [Table("TeamMembers")]
     public class TeamMember
     {
-        [Key] public uint Id { get; set; }
+        [Key] public int Id { get; set; }
         [Required, MaxLength(150)] public string FullName { get; set; } = string.Empty;
         [Required, MaxLength(150)] public string Title { get; set; } = string.Empty;
         public string? Bio { get; set; }
@@ -61,7 +61,7 @@ namespace aoc_web.Models
     [Table("Testimonials")]
     public class Testimonial
     {
-        [Key] public uint Id { get; set; }
+        [Key] public int Id { get; set; }
         [Required, MaxLength(200)] public string ClientName { get; set; } = string.Empty;
         [MaxLength(200)] public string? Company { get; set; }
         [MaxLength(100)] public string? Industry { get; set; }
@@ -75,7 +75,7 @@ namespace aoc_web.Models
     [Table("NewsArticles")]
     public class NewsArticle
     {
-        [Key] public uint Id { get; set; }
+        [Key] public int Id { get; set; }
         [Required, MaxLength(150)] public string Slug { get; set; } = string.Empty;
         [Required, MaxLength(300)] public string Title { get; set; } = string.Empty;
         [Required, MaxLength(600)] public string Summary { get; set; } = string.Empty;
@@ -90,7 +90,7 @@ namespace aoc_web.Models
     [Table("TechPartners")]
     public class TechPartner
     {
-        [Key] public uint Id { get; set; }
+        [Key] public int Id { get; set; }
         [Required, MaxLength(100)] public string Name { get; set; } = string.Empty;
         [MaxLength(300)] public string? WebsiteUrl { get; set; }
         [MaxLength(300)] public string? LogoSvgPath { get; set; }
@@ -101,7 +101,7 @@ namespace aoc_web.Models
     [Table("ContactSubmissions")]
     public class ContactSubmission
     {
-        [Key] public uint Id { get; set; }
+        [Key] public int Id { get; set; }
         [Required, MaxLength(200)] public string FullName { get; set; } = string.Empty;
         [Required, EmailAddress, MaxLength(254)] public string Email { get; set; } = string.Empty;
         [Phone, MaxLength(30)] public string? Phone { get; set; }
@@ -117,7 +117,7 @@ namespace aoc_web.Models
     [Table("ContentBlocks")]
     public class ContentBlock
     {
-        [Key] public uint Id { get; set; }
+        [Key] public int Id { get; set; }
         [Required, MaxLength(100)] public string PageKey { get; set; } = string.Empty;
         [Required, MaxLength(100)] public string BlockKey { get; set; } = string.Empty;
         [Required] public string Content { get; set; } = string.Empty;

@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\aoc_web.props" />
-</Project>

@@ -6,6 +6,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AWSSDK.SimpleEmailV2" Version="4.0.12.5" />
+    <PackageReference Include="Devart.Data.MySql" Version="9.4.290" />
+    <PackageReference Include="Devart.Data.MySql.EFCore" Version="9.4.290.9" />
+    <PackageReference Include="MailKit" Version="4.15.1" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.*" />
     <PackageReference Include="Telerik.UI.for.AspNet.Core" Version="2026.1.212" />
   </ItemGroup>

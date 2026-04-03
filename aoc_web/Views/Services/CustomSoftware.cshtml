@@ -1,0 +1,277 @@
+﻿@{
+    ViewData["Title"] = "Custom Software Development";
+}
+
+<!-- HERO -->
+<section class="aoc-page-hero aoc-page-hero-custom py-0 border-bottom">
+    <div class="aoc-custom-hero-inner">
+        <div class="aoc-custom-hero-overlay"></div>
+        <div class="container py-5 position-relative" style="z-index:1;">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <p class="aoc-eyebrow mb-2" style="color:rgba(255,255,255,.75);">
+                        <a asp-controller="Services" asp-action="Index"
+                           class="text-white text-decoration-none" style="opacity:.75;">Services</a>
+                        &rsaquo; Custom Software
+                    </p>
+                    <h1 class="display-5 fw-bold text-white mb-3">Custom Software Development</h1>
+                    <p class="lead text-white mb-4" style="opacity:.9;">
+                        Off-the-shelf software rarely fits perfectly. AOC builds purpose-built applications
+                        for manufacturing, food distribution, industrial machinery, e-commerce, and professional
+                        services — so your team works the way your business actually operates.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-light px-4" asp-controller="Contact" asp-action="Index">
+                            Get a free consultation
+                        </a>
+                        <a class="btn btn-outline-light px-4" href="#process">How we work</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CUSTOM -->
+<section class="py-5 border-bottom">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <p class="aoc-eyebrow">Why custom software?</p>
+                <h2 class="fw-bold mb-3">Built Around Your Business — Not the Other Way Around</h2>
+                <p class="text-muted">
+                    Generic software forces your team to adapt their work to fit the tool. Custom software
+                    does the opposite — it is built around the processes, rules, and data structures that
+                    already make your business run.
+                </p>
+                <p class="text-muted">
+                    AOC has been building custom business software since 1987. Our solutions range from
+                    standalone desktop applications to web-based platforms and integrations that connect
+                    your existing systems. Every project starts with understanding your business first —
+                    the code comes second.
+                </p>
+                <p class="text-muted">
+                    The result is software your team actually uses, because it was designed for the way
+                    they already work. AOC also provides ongoing maintenance and support — keeping your
+                    software current as your business evolves, your data grows, and your needs change.
+                    Ownership and support terms are discussed upfront so there are no surprises.
+                </p>
+                <a class="btn btn-primary mt-2" asp-controller="Contact" asp-action="Index">
+                    Discuss your project
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    @foreach (var item in new[] {
+                    ("Fits Your Workflow",    "Built around your processes — not a generic template you have to work around.", "&#9881;"),
+                    ("Grows With You",        "Scalable architecture means new features and users don't require starting over.", "&#128200;"),
+                    ("Integrates Everything", "Connect QuickBooks, your ERP, e-commerce platforms, and third-party APIs.", "&#128279;"),
+                    ("Flexible Ownership", "Source code ownership and licensing terms are structured around what works best for your business — we work with you to find the right model.", "&#128274;")
+                    })
+                    {
+                        <div class="col-12 col-sm-6">
+                            <div class="card h-100 border-0 bg-light p-3">
+                                <span class="fs-3 mb-2">@Html.Raw(item.Item3)</span>
+                                <h6 class="fw-bold mb-1">@item.Item1</h6>
+                                <p class="text-muted small mb-0">@item.Item2</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT WE BUILD -->
+<section class="py-5 bg-light border-bottom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="aoc-eyebrow">What we build</p>
+            <h2 class="fw-bold">Software for Every Layer of Your Business</h2>
+            <p class="text-muted mx-auto" style="max-width:560px;">
+                From warehouse floor tools to executive dashboards, AOC builds software that works
+                at every level of your organization.
+            </p>
+        </div>
+        <div class="row g-3">
+            @foreach (var (icon, title, desc) in new[] {
+            ("&#128203;", "Order & Inventory Management",
+            "Custom order entry, inventory tracking, pick/pack/ship workflows, and purchasing systems — standalone or integrated with QuickBooks. Deployed across manufacturing, wholesale, and food distribution businesses. Our own Order Process Lite is a live example."),
+            ("&#128200;", "Business Intelligence & Reporting",
+            "Custom dashboards and report builders that surface the KPIs your managers actually need — pulling from QuickBooks, your database, or any connected data source."),
+            ("&#128279;", "System Integrations",
+            "Connect your ERP, accounting software, e-commerce storefront, and third-party platforms so data flows automatically — no manual exports, no duplicate entry."),
+            ("&#128246;", "Warehouse & Barcode Tools",
+            "Mobile-ready warehouse applications for barcode scanning, receiving, picking, and inventory management. Our Barcode Solution for Zebra scanners is a deployed example."),
+            ("&#127758;", "Web-Based Business Applications",
+            "Full-featured web applications built with ASP.NET MVC — accessible from any browser, any device, without installation. Ideal for internal tools, operations management, and multi-user business systems."),
+            ("&#128101;", "Client & Partner Portals",
+            "Customer-facing and partner-facing web portals — order status, account management, document access, and self-service tools that extend your business operations online.")
+            })
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <span class="fs-2 d-block mb-3">@Html.Raw(icon)</span>
+                            <h5 class="fw-bold mb-2">@title</h5>
+                            <p class="text-muted small mb-0">@desc</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="py-5 border-bottom" id="process">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="aoc-eyebrow">How we work</p>
+            <h2 class="fw-bold">Our Development Process</h2>
+            <p class="text-muted mx-auto" style="max-width:560px;">
+                Every project is different — but our process is consistent. We keep you involved
+                at every stage so the final product matches what you actually need.
+            </p>
+        </div>
+        <div class="row g-0 aoc-opl-steps">
+            @foreach (var (num, title, desc) in new[] {
+            ("01", "Discovery",      "We start by understanding your business — your workflows, pain points, existing systems, and goals. No assumptions, no templates."),
+            ("02", "Requirements",   "We document exactly what the software needs to do, how users will interact with it, and how it connects to your existing tools."),
+            ("03", "Design",         "Wireframes and screen flows are reviewed with your team before any code is written — so everyone is aligned on what is being built."),
+            ("04", "Development",    "We build iteratively, delivering working software in stages so you can review progress and provide feedback throughout — not just at the end."),
+            ("05", "Testing",        "Thorough testing across real scenarios before any deployment. We test edge cases, performance, and integrations with your live systems."),
+            ("06", "Support & Maintenance", "Post-launch training, bug fixes, enhancements, and ongoing maintenance keep your software running reliably. Support arrangements are flexible — from as-needed requests to a structured maintenance plan — whatever fits your business model.")
+            })
+            {
+                <div class="col-12 col-md-6 col-lg-4 aoc-opl-step p-4 border">
+                    <span class="aoc-opl-step-num">@num</span>
+                    <h5 class="fw-bold mt-3 mb-2">@title</h5>
+                    <p class="text-muted small mb-0">@desc</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- INDUSTRIES + TECH STACK -->
+<section class="py-5 bg-light border-bottom">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <p class="aoc-eyebrow">Industries we serve</p>
+                <h3 class="fw-bold mb-4">Proven Across Multiple Sectors</h3>
+                @foreach (var (industry, desc) in new[] {
+                    ("Manufacturing & Wholesale",   "Production tracking, inventory management, and order processing systems tailored to your floor operations."),
+                    ("Food Distribution",           "Lot tracking, expiry management, sales and purchase order fulfillment tools built for the unique demands of food supply chains."),
+                    ("Industrial Machinery",        "Equipment tracking, service scheduling, parts inventory, and customer quotation & order systems for machinery sales and support operations."),
+                    ("E-Commerce Integration",      "Multi-channel order management, marketplace automation across Amazon, eBay, and Shopify, and real-time inventory sync."),
+                    ("Professional Services",       "OCR automation, project tracking, time billing, and client-facing portals that keep service teams organized and billable.")
+                })
+                {
+                    <div class="d-flex gap-3 mb-3 pb-3 border-bottom">
+                        <span class="text-primary fw-bold mt-1">&#10003;</span>
+                        <div>
+                            <h6 class="fw-bold mb-1">@industry</h6>
+                            <p class="text-muted small mb-0">@desc</p>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="col-lg-6">
+                <p class="aoc-eyebrow">Technology stack</p>
+                <h3 class="fw-bold mb-4">Built With Proven Technologies</h3>
+                <div class="row g-3">
+                    @foreach (var (tech, desc, color) in new[] {
+                        (".NET & C#",         "Our primary development platform for web and mobile applications, and cross-platform services.", "#512BD4"),
+                        ("QuickBooks SDK",    "Deep QuickBooks integration expertise — data sync, custom reporting, and seamless add-ons.", "#2CA01C"),
+                        ("MySQL & SQL Server","Reliable relational database design, optimization, and administration for business-critical data.", "#00618A"),
+                        ("Web Technologies",  "HTML, CSS, JavaScript, and ASP.NET MVC for browser-based tools and customer-facing platforms.", "#E44D26"),
+                        ("Amazon Web Services","Cloud hosting, storage, and scalable infrastructure on AWS for applications that need to grow.", "#FF9900"),
+                        ("API & Integrations","REST API development and third-party integrations connecting your software to any platform.", "#6366F1")
+                    })
+                    {
+                        <div class="col-12 col-sm-6">
+                            <div class="card border-0 bg-white p-3 h-100">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="aoc-tech-dot" style="background:@color;"></span>
+                                    <h6 class="fw-bold mb-0">@tech</h6>
+                                </div>
+                                <p class="text-muted small mb-0">@desc</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROOF / EXAMPLES -->
+<section class="py-5 border-bottom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="aoc-eyebrow">Built by AOC</p>
+            <h2 class="fw-bold">Software We've Shipped</h2>
+            <p class="text-muted mx-auto" style="max-width:560px;">
+                Our own proprietary solutions are examples of the same custom development work
+                we do for clients — built from scratch and deployed across hundreds of businesses.
+            </p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary mb-3">Sales & Inventory</span>
+                        <h4 class="fw-bold mb-2">Order Process Lite</h4>
+                        <p class="text-muted">
+                            A full order management platform covering sales entry, billing, inventory,
+                            picking, packing, and purchasing — built by AOC and deployed across
+                            manufacturing, wholesale, and retail businesses. Runs standalone or
+                            as a QuickBooks add-on.
+                        </p>
+                        <a asp-controller="Solutions" asp-action="Detail"
+                           asp-route-slug="order-process-lite"
+                           class="btn btn-sm btn-outline-primary">Learn more</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary mb-3">Warehouse</span>
+                        <h4 class="fw-bold mb-2">Inventory Barcode Solution</h4>
+                        <p class="text-muted">
+                            A custom warehouse app running on Wi-Fi enabled Zebra scanners —
+                            paperless pick lists, real-time inventory sync, and QuickBooks Desktop
+                            integration. Built and supported entirely by AOC.
+                        </p>
+                        <a asp-controller="Solutions" asp-action="Detail"
+                           asp-route-slug="inventory-barcode-solution"
+                           class="btn btn-sm btn-outline-primary">Learn more</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="aoc-cta-band py-5">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h2 class="text-white fw-bold mb-1">Have a project in mind?</h2>
+                <p class="text-white-50 mb-0">
+                    Tell us what you need to build. We will scope it, advise on the approach,
+                    and give you an honest assessment — no obligation.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-light btn-lg px-4"
+                   asp-controller="Contact" asp-action="Index">Get a free consultation</a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -14,9 +14,70 @@
 
 /* ── Navbar ───────────────────────────────────────────────── */
 .aoc-navbar {
-  background: #fff;
-  border-bottom: 1px solid var(--aoc-border);
+    background: #fff;
+    border-bottom: 1px solid var(--aoc-border);
+    padding-top: .875rem;
+    padding-bottom: .875rem;
 }
+
+    /* Nav links */
+    .aoc-navbar .nav-link {
+        font-size: .9375rem;
+        font-weight: 600;
+        color: #1F2937;
+        padding: .5rem .875rem;
+        letter-spacing: .01em;
+        transition: color .15s;
+    }
+
+        .aoc-navbar .nav-link:hover,
+        .aoc-navbar .nav-link:focus {
+            color: var(--aoc-blue);
+        }
+
+        .aoc-navbar .nav-link.dropdown-toggle::after {
+            margin-left: .35rem;
+            vertical-align: .15em;
+            border-top-width: .35em;
+        }
+
+    /* Dropdown menu */
+    .aoc-navbar .dropdown-menu {
+        border: 1px solid var(--aoc-border);
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0,0,0,.1);
+        padding: .5rem;
+        margin-top: .5rem;
+        min-width: 200px;
+    }
+
+    .aoc-navbar .dropdown-item {
+        font-size: .9rem;
+        font-weight: 500;
+        color: #374151;
+        padding: .5rem .875rem;
+        border-radius: 6px;
+        transition: background .12s, color .12s;
+    }
+
+        .aoc-navbar .dropdown-item:hover,
+        .aoc-navbar .dropdown-item:focus {
+            background: var(--aoc-blue-light);
+            color: var(--aoc-blue);
+        }
+
+    /* CTA button in nav */
+    .aoc-navbar .btn-primary {
+        font-size: .9rem;
+        font-weight: 600;
+        padding: .5rem 1.25rem;
+        letter-spacing: .01em;
+    }
+
+    /* Active page indicator */
+    .aoc-navbar .nav-link.active {
+        color: var(--aoc-blue);
+    }
 
 .aoc-brand {
   display: flex;
@@ -57,51 +118,110 @@
 }
 
 /* ── Hero ─────────────────────────────────────────────────── */
-/*.aoc-hero {
-  background: #F9FAFB;
-  border-bottom: 1px solid var(--aoc-border);
-  padding: 4rem 0;
-}*/
-.aoc-hero {
-    background: #F9FAFB;
+.aoc-hero-full {
+    position: relative;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
     background-image: url('/images/licensed/hero-bg.jpg');
     background-size: cover;
-    background-position: center;
-    border-bottom: 1px solid var(--aoc-border);
-    padding: 4rem 0;
+    background-position: center center;
+    background-repeat: no-repeat;
+    padding: 6rem 0 4rem;
 }
 
-@media (max-width: 991px) {
-  .aoc-hero { padding: 2.5rem 0; }
-  .aoc-hero h1 { font-size: 1.875rem; }
+.aoc-hero-full__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 105deg, rgba(10, 22, 60, 0.88) 0%, rgba(10, 22, 60, 0.65) 60%, rgba(10, 22, 60, 0.30) 100% );
+    z-index: 0;
+}
+
+.aoc-hero-full__content {
+    position: relative;
+    z-index: 1;
+}
+
+.aoc-hero-full__heading {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    letter-spacing: -.01em;
+}
+
+.aoc-hero-full__heading-accent {
+    color: #60A5FA;
+    display: inline-block;
+}
+
+.aoc-hero-full__sub {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.aoc-eyebrow--light {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 767px) {
+    .aoc-hero-full {
+        min-height: 520px;
+        padding: 5rem 0 3rem;
+    }
+
+    .aoc-hero-full__overlay {
+        background: rgba(10, 22, 60, 0.80);
+    }
+}
+
+@media (max-width: 575px) {
+    .aoc-hero-full__heading {
+        font-size: 1.875rem;
+    }
+
+    .aoc-hero-full__sub {
+        font-size: 1rem;
+    }
 }
 
 /* ── Stat grid ────────────────────────────────────────────── */
-.aoc-stat-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--aoc-blue);
-  border-radius: 12px;
-  overflow: hidden;
+/* Stats row inside hero */
+.aoc-hero-full__stat {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+    padding: 1rem 0;
 }
 
-.aoc-stat {
-  background: var(--aoc-blue);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
+.aoc-hero-full__stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
 }
 
-.aoc-stat:nth-child(odd) { background: rgba(255,255,255,.1); }
-
-.aoc-stat-num   { font-size: 2rem; font-weight: 700; color: #fff; line-height: 1; }
-.aoc-stat-label { font-size: .8125rem; color: rgba(255,255,255,.7); margin-top: .25rem; }
-
-@media (max-width: 575px) {
-  .aoc-stat { padding: 1rem; }
-  .aoc-stat-num { font-size: 1.5rem; }
+.aoc-hero-full__stat-label {
+    font-size: .875rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 400;
 }
+
+/* Outline light button fix */
+.aoc-hero-full .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #fff;
+}
+
+    .aoc-hero-full .btn-outline-light:hover {
+        background: #fff;
+        color: var(--aoc-blue);
+        border-color: #fff;
+    }
 
 /* ── Tech partner badges ──────────────────────────────────── */
 .aoc-partner-badge {
@@ -137,6 +257,18 @@
 /* ── Page hero (sub-pages) ────────────────────────────────── */
 .aoc-page-hero { background: #F9FAFB; border-bottom: 1px solid var(--aoc-border); }
 .aoc-page-hero a { color: var(--aoc-blue); }
+
+    .aoc-page-hero .btn-primary {
+        background: var(--aoc-blue);
+        border-color: var(--aoc-blue);
+        color: #fff;
+    }
+
+        .aoc-page-hero .btn-primary:hover {
+            background: var(--aoc-blue-dark);
+            border-color: var(--aoc-blue-dark);
+            color: #fff;
+        }
 
 @media (max-width: 767px) {
   .aoc-page-hero { padding-top: 2rem; padding-bottom: 2rem; }
@@ -426,13 +558,446 @@
     background-image: url('/images/licensed/svc-integration.jpg');
 }
 
+.aoc-page-hero {
+    background: #F9FAFB;
+    border-bottom: 1px solid var(--aoc-border);
+}
 
+.aoc-page-hero-about {
+    background-image: url('/images/licensed/about-hero.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+}
+
+    .aoc-page-hero-about::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 0;
+    }
+
+    .aoc-page-hero-about .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .aoc-page-hero-about h1,
+    .aoc-page-hero-about p,
+    .aoc-page-hero-about .aoc-eyebrow {
+        color: #fff;
+    }
+
+/* ── Order Process Lite page ──────────────────────────────── */
+.aoc-page-hero-opl {
+    background: var(--aoc-blue-dark);
+}
+
+.aoc-opl-hero-inner {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    background-image: url('/images/licensed/opl-hero.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-color: #0f1e50;
+}
+
+.aoc-opl-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 30, 80, 0.72);
+    z-index: 0;
+}
+
+.aoc-opl-steps {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.aoc-opl-step {
+    background: #fff;
+    transition: background .2s;
+}
+
+    .aoc-opl-step:hover {
+        background: var(--aoc-blue-light);
+    }
+
+.aoc-opl-step-num {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--aoc-blue);
+    opacity: .25;
+    line-height: 1;
+}
+
+.aoc-opl-feature {
+    background: #fff;
+    transition: box-shadow .2s, transform .2s;
+}
+
+    .aoc-opl-feature:hover {
+        box-shadow: 0 4px 16px rgba(29,78,216,.1) !important;
+        transform: translateY(-2px);
+    }
+
+.aoc-opl-feature-icon {
+    font-size: 1.75rem;
+    flex-shrink: 0;
+    margin-top: .125rem;
+}
+
+.aoc-page-hero-opl .aoc-eyebrow {
+    color: rgba(255,255,255,.75);
+}
+
+.aoc-opl-hero-inner .btn-outline-light {
+    border-color: #fff;
+    color: #fff;
+}
+
+    .aoc-opl-hero-inner .btn-outline-light:hover {
+        background: #fff;
+        color: var(--aoc-blue);
+    }
+
+@media (max-width: 767px) {
+    .aoc-opl-hero-inner {
+        min-height: 320px;
+    }
+}
+
+/* ── Inventory Barcode Solution page ──────────────────────── */
+.aoc-page-hero-barcode {
+    background: #0a1628;
+}
+
+.aoc-barcode-hero-inner {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    background-image: url('/images/licensed/barcode-hero.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.aoc-barcode-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.70);
+    z-index: 0;
+}
+
+.aoc-barcode-hero-inner .btn-outline-light {
+    border-color: #fff;
+    color: #fff;
+}
+
+    .aoc-barcode-hero-inner .btn-outline-light:hover {
+        background: #fff;
+        color: var(--aoc-blue);
+    }
+
+@media (max-width: 767px) {
+    .aoc-barcode-hero-inner {
+        min-height: 320px;
+    }
+}
+
+/* ── Custom Software Development page ────────────────────── */
+.aoc-page-hero-custom {
+    background: #0a1628;
+}
+
+.aoc-custom-hero-inner {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    background-image: url('/images/licensed/custom-software-hero.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.aoc-custom-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.68);
+    z-index: 0;
+}
+
+.aoc-custom-hero-inner .btn-outline-light {
+    border-color: #fff;
+    color: #fff;
+}
+
+    .aoc-custom-hero-inner .btn-outline-light:hover {
+        background: #fff;
+        color: var(--aoc-blue);
+    }
+
+.aoc-tech-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+@media (max-width: 767px) {
+    .aoc-custom-hero-inner {
+        min-height: 320px;
+    }
+}
+
+/* ── Managed IT Services page ─────────────────────────────── */
+.aoc-page-hero-mit {
+    background: #0a1628;
+}
+
+.aoc-mit-hero-inner {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    background-image: url('/images/licensed/managed-it-hero.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.aoc-mit-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.68);
+    z-index: 0;
+}
+
+.aoc-mit-hero-inner .btn-outline-light {
+    border-color: #fff;
+    color: #fff;
+}
+
+    .aoc-mit-hero-inner .btn-outline-light:hover {
+        background: #fff;
+        color: var(--aoc-blue);
+    }
+
+@media (max-width: 767px) {
+    .aoc-mit-hero-inner {
+        min-height: 320px;
+    }
+}
+
+/* ── Amazon Web Services page ─────────────────────────────── */
+.aoc-page-hero-aws {
+    background: #0a1628;
+}
+
+.aoc-aws-hero-inner {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    background-image: url('/images/licensed/aws-hero.jpg');
+    background-size: cover;
+    background-position: center 60%;
+    background-repeat: no-repeat;
+}
+
+.aoc-aws-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.68);
+    z-index: 0;
+}
+
+.aoc-aws-hero-inner .btn-outline-light {
+    border-color: #fff;
+    color: #fff;
+}
+
+    .aoc-aws-hero-inner .btn-outline-light:hover {
+        background: #fff;
+        color: var(--aoc-blue);
+    }
+
+@media (max-width: 767px) {
+    .aoc-aws-hero-inner {
+        min-height: 320px;
+    }
+}
+
+/* ── QuickBooks Services page ─────────────────────────────── */
+.aoc-page-hero-qb {
+    background: #1a3a1a;
+}
+
+.aoc-qb-hero-inner {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    background-image: url('/images/licensed/quickbooks-hero.jpg');
+    background-size: cover;
+    background-position: center 25%;
+    background-repeat: no-repeat;
+}
+
+.aoc-qb-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 40, 10, 0.70);
+    z-index: 0;
+}
+
+.aoc-qb-hero-inner .btn-outline-light {
+    border-color: #fff;
+    color: #fff;
+}
+
+    .aoc-qb-hero-inner .btn-outline-light:hover {
+        background: #fff;
+        color: #1a3a1a;
+    }
+
+@media (max-width: 767px) {
+    .aoc-qb-hero-inner {
+        min-height: 320px;
+    }
+}
+
+/* ── Services TabStrip card size normalization ────────────── */
+/* ── Services TabStrip card normalization ─────────────────── */
+.k-tabstrip-content .card,
+.k-tabstrip .card {
+    font-size: 1rem;
+}
+
+.k-tabstrip-content .card-title,
+.k-tabstrip .card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.k-tabstrip-content .card-text,
+.k-tabstrip .card-text {
+    color: #fff;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+.k-tabstrip-content .card-body,
+.k-tabstrip .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.k-tabstrip-content .card-footer,
+.k-tabstrip .card-footer {
+    padding: 0 1.5rem 1.5rem;
+    background: transparent;
+    border: none;
+}
+
+/* Services page card height normalization */
+.k-tabstrip-content .card {
+    min-height: 280px;
+}
+
+.aoc-page-hero-qb {
+    background: #1a3a1a;
+}
+
+.aoc-services-hero-inner {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    background-image: url('/images/licensed/services-hero.jpg');
+    background-size: cover;
+    background-position: center 60%;
+    background-repeat: no-repeat;
+}
+
+.aoc-services-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.68);
+    z-index: 0;
+}
+
+.aoc-services-hero-overlay .btn-outline-light {
+    border-color: #fff;
+    color: #fff;
+}
+
+    .aoc-services-hero-overlay .btn-outline-light:hover {
+        background: #fff;
+        color: #1a3a1a;
+    }
+
+@media (max-width: 767px) {
+    .aoc-services-hero-overlay {
+        min-height: 320px;
+    }
+}
+
+/* ── Contact page hero ────────────────────────────────────── */
+.aoc-page-hero-contact {
+    background: #0a1628;
+}
+
+    .aoc-page-hero-contact .container {
+        position: relative;
+        z-index: 1;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+.aoc-page-hero-contact {
+    background-image: url('/images/licensed/contact-hero.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+}
+
+    .aoc-page-hero-contact::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 22, 40, 0.68);
+        z-index: 0;
+    }
+
+    .aoc-page-hero-contact h1,
+    .aoc-page-hero-contact p,
+    .aoc-page-hero-contact .aoc-eyebrow {
+        color: #fff;
+    }
 
 /* ── Responsive tweaks ────────────────────────────────────── */
-
 /* Touch targets: make buttons minimum 44px tall on mobile */
 @media (max-width: 767px) {
-  .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
   .btn-sm { min-height: 36px; }
 }
 

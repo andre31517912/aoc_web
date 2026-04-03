@@ -1,19 +1,80 @@
+using aoc_web.Data;
 using aoc_web.Models;
+using aoc_web.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace aoc_web.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly AocDbContext _db;
+        private readonly ContentBlockService _content;
+
+        public HomeController(
+            AocDbContext db,
+            ContentBlockService content)
         {
+            _db = db;
+            _content = content;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var blocks = await _content.GetPageAsync("home");
+
             var vm = new HomeViewModel
             {
-                Services = SampleData.Services.Where(s => s.IsActive).OrderBy(s => s.SortOrder).Take(6).ToList(),
-                Solutions = SampleData.Solutions.Where(s => s.IsActive).OrderBy(s => s.SortOrder).ToList(),
-                FeaturedTestimonials = SampleData.Testimonials.Where(t => t.IsApproved && t.IsFeatured).ToList(),
-                TechPartners = SampleData.TechPartners.Where(p => p.IsActive).OrderBy(p => p.SortOrder).ToList()
+                ContentBlocks = blocks
             };
+
+            // Load from DB, fall back to SampleData if DB is empty
+            var dbServices = await _db.Services
+                .Where(s => s.IsActive)
+                .OrderBy(s => s.SortOrder)
+                .Take(6)
+                .ToListAsync();
+
+            vm.Services = dbServices.Any()
+                ? dbServices
+                : SampleData.Services
+                    .Where(s => s.IsActive)
+                    .OrderBy(s => s.SortOrder)
+                    .Take(6).ToList();
+
+            var dbSolutions = await _db.Solutions
+                .Where(s => s.IsActive)
+                .OrderBy(s => s.SortOrder)
+                .ToListAsync();
+
+            vm.Solutions = dbSolutions.Any()
+                ? dbSolutions
+                : SampleData.Solutions
+                    .Where(s => s.IsActive)
+                    .OrderBy(s => s.SortOrder).ToList();
+
+            var dbTestimonials = await _db.Testimonials
+                .Where(t => t.IsApproved && t.IsFeatured)
+                .OrderByDescending(t => t.CreatedAt)
+                .Take(3)
+                .ToListAsync();
+
+            vm.FeaturedTestimonials = dbTestimonials.Any()
+                ? dbTestimonials
+                : SampleData.Testimonials
+                    .Where(t => t.IsApproved && t.IsFeatured).ToList();
+
+            var dbPartners = await _db.TechPartners
+                .Where(p => p.IsActive)
+                .OrderBy(p => p.SortOrder)
+                .ToListAsync();
+
+            vm.TechPartners = dbPartners.Any()
+                ? dbPartners
+                : SampleData.TechPartners
+                    .Where(p => p.IsActive)
+                    .OrderBy(p => p.SortOrder).ToList();
+
             return View(vm);
         }
 
@@ -26,5 +87,9 @@ namespace aoc_web.Controllers
         public List<Solution> Solutions { get; set; } = new();
         public List<Testimonial> FeaturedTestimonials { get; set; } = new();
         public List<TechPartner> TechPartners { get; set; } = new();
+        public Dictionary<string, string> ContentBlocks { get; set; } = new();
+
+        public string Block(string key)
+            => ContentBlocks.TryGetValue(key, out var v) ? v : string.Empty;
     }
 }

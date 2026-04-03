@@ -4,13 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@(ViewData["Title"] != null ? $"{ViewData["Title"]} - AOC IT" : "AOC IT | Alpha & Omega Computer")</title>
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="~/favicon.ico" />
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css" asp-append-version="true" />
     <link href="https://kendo.cdn.telerik.com/themes/12.0.0/default/default-ocean-blue.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg aoc-navbar">
+<nav class="navbar navbar-expand-lg aoc-navbar shadow-sm">
     <div class="container">
         @* <a class="navbar-brand aoc-brand" asp-controller="Home" asp-action="Index">
             <span class="aoc-logo-mark">AOC</span>
@@ -18,7 +20,7 @@
         </a> *@
         <a class="navbar-brand aoc-brand" asp-controller="Home" asp-action="Index">
             <img src="~/images/AOC_Logo.png" alt="Alpha & Omega Computer" height="80" />
-                <span class="aoc-brand-name">Alpha &amp; Omega Computer</span>
+                <span class="aoc-brand-name fw-bold">Alpha &amp; Omega Computer</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
             <span class="navbar-toggler-icon"></span>

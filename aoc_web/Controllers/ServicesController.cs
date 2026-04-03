@@ -24,6 +24,21 @@ namespace aoc_web.Controllers
                 .Where(s => s.Category == service.Category && s.Slug != slug && s.IsActive)
                 .Take(3).ToList();
             ViewData["Title"] = service.Title;
+
+            if (slug == "custom-software-development")
+                return View("~/Views/Services/CustomSoftware.cshtml", service);
+
+            if(slug == "managed-it-services")
+                return View("~/Views/Services/ManagedIT.cshtml", service);
+
+            if (slug == "amazon-web-services")
+                return View("~/Views/Services/CloudAWS.cshtml", service);
+
+            if (slug == "quickbooks-consulting")
+                return View("~/Views/Services/QuickBooks.cshtml", service);
+
+
+            return View(service);
             return View(service);
         }
     }

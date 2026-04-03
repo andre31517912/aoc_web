@@ -1,0 +1,263 @@
+﻿@{
+    ViewData["Title"] = "Managed IT Services";
+}
+
+<!-- HERO -->
+<section class="aoc-page-hero aoc-page-hero-mit py-0 border-bottom">
+    <div class="aoc-mit-hero-inner">
+        <div class="aoc-mit-hero-overlay"></div>
+        <div class="container py-5 position-relative" style="z-index:1;">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <p class="aoc-eyebrow mb-2" style="color:rgba(255,255,255,.75);">
+                        <a asp-controller="Services" asp-action="Index"
+                           class="text-white text-decoration-none" style="opacity:.75;">Services</a>
+                        &rsaquo; IT Services
+                    </p>
+                    <h1 class="display-5 fw-bold text-white mb-3">Managed IT Services</h1>
+                    <p class="lead text-white mb-4" style="opacity:.9;">
+                        Stop reacting to IT problems and start preventing them. AOC's Managed IT Services
+                        give your business a dedicated support team — so you can focus on growth, not downtime.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-light px-4" asp-controller="Contact" asp-action="Index">
+                            Get a free assessment
+                        </a>
+                        <a class="btn btn-outline-light px-4" href="#services">What we cover</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- IS THIS YOU -->
+<section class="py-5 border-bottom">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <p class="aoc-eyebrow">Is this you?</p>
+                <h2 class="fw-bold mb-3">Signs It's Time to Consider a Managed IT Partner</h2>
+                <p class="text-muted mb-4">
+                    Many businesses reach a point where managing IT in-house — or relying on break-fix
+                    support — starts to cost more in lost productivity than a proper managed service would.
+                    If any of these sound familiar, it may be time to talk to AOC.
+                </p>
+                <div class="d-flex flex-column gap-3">
+                    @foreach (var q in new[] {
+                    "You are experiencing the same IT issues over and over again",
+                    "Your current IT provider is slow to respond or hard to reach",
+                    "You want to grow your business without IT problems slowing you down",
+                    "You need a trustworthy, reliable technology partner for the long term",
+                    "You want access to the latest technology without managing it yourself",
+                    "Your team is losing productive hours to technology problems"
+                    })
+                    {
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="text-primary fw-bold mt-1 flex-shrink-0">&#10003;</span>
+                            <p class="mb-0 text-muted">@q</p>
+                        </div>
+                    }
+                </div>
+                <div class="mt-4 p-4 bg-light rounded border-start border-primary border-3">
+                    <p class="mb-0 text-muted">
+                        If any of these resonate, AOC's Managed IT Services can help you move from
+                        reactive problem-solving to proactive, reliable IT operations — letting you
+                        focus on growing your business instead.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    @foreach (var (icon, title, desc) in new[] {
+                    ("&#128268;", "Proactive Monitoring",  "We monitor your network and systems around the clock to catch and resolve issues before they affect your business."),
+                    ("&#128200;", "Improved Efficiency",   "Fewer disruptions and faster resolutions mean your team spends more time on productive work."),
+                    ("&#128176;", "Predictable Costs",     "A managed service plan replaces unpredictable break-fix bills with a consistent, budgetable cost."),
+                    ("&#128101;", "Dedicated Team",        "A team that knows your environment, your systems, and your business — not a random technician each time.")
+                    })
+                    {
+                        <div class="col-12 col-sm-6">
+                            <div class="card h-100 border-0 bg-light p-3">
+                                <span class="fs-3 mb-2">@Html.Raw(icon)</span>
+                                <h6 class="fw-bold mb-1">@title</h6>
+                                <p class="text-muted small mb-0">@desc</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT WE COVER -->
+<section class="py-5 bg-light border-bottom" id="services">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="aoc-eyebrow">What we cover</p>
+            <h2 class="fw-bold">Comprehensive IT Support Across Every Channel</h2>
+            <p class="text-muted mx-auto" style="max-width:560px;">
+                Whether you need someone on-site, a remote session, or just a quick call —
+                AOC has you covered. We meet you wherever the problem is.
+            </p>
+        </div>
+        <div class="row g-3">
+            @foreach (var (icon, title, desc) in new[] {
+            (
+            "&#128205;",
+            "On-Site Support",
+            "When a problem requires hands-on attention, one of our IT specialists comes to you. From complex network configurations to hardware setup and routine maintenance, we handle it in person so your team stays focused on their work."
+            ),
+            (
+            "&#128187;",
+            "Remote Support",
+            "Many issues can be resolved faster remotely than waiting for an on-site visit. We connect securely to your systems and resolve problems in real time — no wait, no downtime. Remote support is available throughout business hours and for emergencies outside them."
+            ),
+            (
+            "&#128222;",
+            "Phone Support",
+            "Sometimes you just need to talk to someone who knows what they are doing. Call AOC and speak directly with an IT engineer — no ticketing system required, no call center script. Just direct access to someone who can help."
+            ),
+            (
+            "&#128268;",
+            "Network & Systems Monitoring",
+            "We proactively monitor your network infrastructure, servers, and endpoints to detect problems before they become outages. Issues are identified and addressed often before you even notice them."
+            ),
+            (
+            "&#128736;",
+            "Hardware & Software Procurement",
+            "Through our partnerships with leading IT hardware and software distributors, we source quality equipment at competitive pricing. We evaluate your needs and recommend the right products — not the most expensive ones."
+            ),
+            (
+            "&#128274;",
+            "Security & Patch Management",
+            "Keeping systems updated and secure is one of the most critical — and most neglected — aspects of IT management. We handle patch deployment, security updates, and vulnerability monitoring so your environment stays protected."
+            )
+            })
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <span class="fs-2 d-block mb-3">@Html.Raw(icon)</span>
+                            <h5 class="fw-bold mb-2">@title</h5>
+                            <p class="text-muted small mb-0">@desc</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- THREE PILLARS -->
+<section class="py-5 border-bottom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="aoc-eyebrow">Our commitment</p>
+            <h2 class="fw-bold">What Sets AOC Apart</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 bg-light text-center p-4">
+                    <span class="fs-1 mb-3 d-block">&#9889;</span>
+                    <h4 class="fw-bold mb-3">Responsiveness</h4>
+                    <p class="text-muted">
+                        One of the main reasons businesses switch to a Managed Service Provider is
+                        getting support when they need it. Our team supports you during business hours
+                        and remains available for emergency situations outside them. When you reach out,
+                        a real person responds — not an automated queue.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 bg-light text-center p-4">
+                    <span class="fs-1 mb-3 d-block">&#128200;</span>
+                    <h4 class="fw-bold mb-3">Reliability</h4>
+                    <p class="text-muted">
+                        An experienced IT team that knows your environment is a strategic advantage.
+                        We learn your systems, your infrastructure, and your business — then monitor
+                        and maintain everything proactively. The goal is not just to fix problems
+                        faster, but to prevent them from recurring in the first place.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 bg-light text-center p-4">
+                    <span class="fs-1 mb-3 d-block">&#128176;</span>
+                    <h4 class="fw-bold mb-3">Affordability</h4>
+                    <p class="text-muted">
+                        Every business has different IT needs and budgets. AOC evaluates your actual
+                        requirements and builds a support plan around them — you do not pay for services
+                        you do not need. Transparent pricing, no surprise invoices, and a service scope
+                        that reflects the size and complexity of your business.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECH PARTNERS -->
+<section class="py-5 bg-light border-bottom">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <p class="aoc-eyebrow">Technology partners</p>
+                <h2 class="fw-bold mb-3">Top-Tier Products at Competitive Pricing</h2>
+                <p class="text-muted">
+                    AOC maintains partnerships with leading IT hardware and software vendors. Our
+                    relationships with distributors and resellers mean we can source the right equipment
+                    for your business at pricing that reflects our volume and longstanding relationships
+                    — not retail markups.
+                </p>
+                <p class="text-muted">
+                    We work with networking equipment from Cisco, Fortinet, and SonicWall; virtualization
+                    platforms including VMware; and cloud infrastructure through Amazon Web Services.
+                    When we recommend a product, it is because it is the right fit — not because of margin.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    @foreach (var (name, desc) in new[] {
+                    ("Cisco",         "Enterprise networking, switches, and routing equipment."),
+                    ("Fortinet",      "Next-generation firewalls and network security platforms."),
+                    ("SonicWall",     "SMB-focused firewall and VPN security appliances."),
+                    ("VMware",        "Server virtualization and virtual desktop infrastructure."),
+                    ("AWS",           "Cloud infrastructure, storage, and scalable compute."),
+                    ("Microsoft 365", "Business email, productivity, and collaboration tools.")
+                    })
+                    {
+                        <div class="col-12 col-sm-6">
+                            <div class="d-flex align-items-center gap-2 p-3 bg-white rounded border">
+                                <span class="text-success fw-bold">&#10003;</span>
+                                <div>
+                                    <h6 class="fw-bold mb-0 small">@name</h6>
+                                    <p class="text-muted mb-0" style="font-size:.75rem;">@desc</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="aoc-cta-band py-5">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h2 class="text-white fw-bold mb-1">Ready for IT that works as hard as you do?</h2>
+                <p class="text-white-50 mb-0">
+                    Get a free IT assessment — we will review your current environment and
+                    recommend a support plan that fits your business and your budget.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-light btn-lg px-4"
+                   asp-controller="Contact" asp-action="Index">Get a free assessment</a>
+            </div>
+        </div>
+    </div>
+</section>

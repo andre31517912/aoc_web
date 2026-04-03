@@ -1,0 +1,239 @@
+﻿@model aoc_web.Models.Solution
+@{
+    ViewData["Title"] = "Inventory Barcode Solution";
+    var others = ViewBag.OtherSolutions as List<aoc_web.Models.Solution> ?? new();
+}
+
+<!-- HERO -->
+<section class="aoc-page-hero aoc-page-hero-barcode py-0 border-bottom">
+    <div class="aoc-barcode-hero-inner">
+        <div class="aoc-barcode-hero-overlay"></div>
+        <div class="container py-5 position-relative" style="z-index:1;">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <p class="aoc-eyebrow mb-2" style="color:rgba(255,255,255,.75);">
+                        <a asp-controller="Solutions" asp-action="Index"
+                           class="text-white text-decoration-none" style="opacity:.75;">Solutions</a>
+                        &rsaquo; Warehouse
+                    </p>
+                    <h1 class="display-5 fw-bold text-white mb-3">Inventory Barcode Solution</h1>
+                    <p class="lead text-white mb-4" style="opacity:.9;">
+                        Wi-Fi enabled barcode scanning integrated directly into your inventory management —
+                        faster fulfillment, fewer errors, and full warehouse visibility from a handheld device.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-light px-4" asp-controller="Contact" asp-action="Index">Request a demo</a>
+                        <a class="btn btn-outline-light px-4" href="#features">See features</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="py-5 border-bottom">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <p class="aoc-eyebrow">About the Barcode Solution</p>
+                <h2 class="fw-bold mb-3">Barcode Scanning Built for the Warehouse Floor</h2>
+                <p class="text-muted">
+                    The AOC Inventory Barcode Solution integrates wireless barcode scanning directly into your
+                    inventory management workflow. Using a custom-developed app running on Wi-Fi enabled
+                    Zebra handheld scanners, warehouse staff can scan items quickly and accurately without
+                    being tethered to a workstation.
+                </p>
+                <p class="text-muted">
+                    As a <strong>third-party add-on to QuickBooks</strong> and other business applications,
+                    the solution bridges the gap between your physical warehouse operations and your accounting
+                    system — eliminating double entry, reducing errors, and giving managers real-time visibility
+                    into every inbound and outbound order.
+                </p>
+                <p class="text-muted">
+                    The result is a faster, more accurate order fulfillment and replenishment process that
+                    scales with your operation.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    @foreach (var card in new[] {
+                    ("Wi-Fi Enabled Scanning",  "Wireless Zebra handheld scanners keep workers mobile across the entire warehouse floor.", "&#128246;"),
+                    ("QuickBooks Integration",  "Syncs directly with QuickBooks Desktop — inventory updates flow automatically, no re-keying.", "&#128279;"),
+                    ("Paperless Pick Lists",    "Pick lists load directly on the scanner. No printing, no lost tickets, no wasted time.", "&#128203;"),
+                    ("Manager Dashboard",       "Assign tasks, monitor order status, and identify bottlenecks from a single manager view.", "&#128200;")
+                    })
+                    {
+                        <div class="col-12 col-sm-6">
+                            <div class="card h-100 border-0 bg-light p-3">
+                                <span class="fs-3 mb-2">@Html.Raw(card.Item3)</span>
+                                <h6 class="fw-bold mb-1">@card.Item1</h6>
+                                <p class="text-muted small mb-0">@card.Item2</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-5 bg-light border-bottom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="aoc-eyebrow">How it works</p>
+            <h2 class="fw-bold">From Scanner to System — Automatically</h2>
+            <p class="text-muted mx-auto" style="max-width:560px;">
+                The Barcode Solution replaces paper-based warehouse processes with a fast, connected
+                digital workflow that keeps your inventory and orders always in sync.
+            </p>
+        </div>
+        <div class="row g-0 aoc-opl-steps">
+            @foreach (var (num, title, desc) in new[] {
+            ("01", "Assign Tasks",       "The warehouse manager assigns picking or receiving tasks to one or multiple scanners directly from the management dashboard."),
+            ("02", "Select Pick Number", "Workers pick up a Zebra scanner, connect to Wi-Fi, and select their assigned picking number from the list on the device."),
+            ("03", "Scan Items",         "Workers scan each item barcode as they pick. The app confirms each scan in real time — no paper tickets, no manual counting."),
+            ("04", "Live Sync",          "Each scan updates the central system instantly. Inventory levels, order status, and fulfillment progress reflect every action immediately."),
+            ("05", "Monitor &amp; Manage", "The warehouse manager monitors inbound and outbound order status live, reassigns tasks, and identifies any problems before they escalate."),
+            ("06", "QuickBooks Sync",    "Completed picks and received inventory sync back to QuickBooks automatically, keeping your accounting and inventory always aligned.")
+            })
+            {
+                <div class="col-12 col-md-6 col-lg-4 aoc-opl-step p-4 border">
+                    <span class="aoc-opl-step-num">@num</span>
+                    <h5 class="fw-bold mt-3 mb-2">@Html.Raw(title)</h5>
+                    <p class="text-muted small mb-0">@desc</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="py-5 border-bottom" id="features">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <p class="aoc-eyebrow">Features</p>
+                <h2 class="fw-bold mb-4">Everything Your Warehouse Operation Needs</h2>
+
+                @foreach (var (icon, title, body) in new[] {
+                (
+                "&#128246;",
+                "Wi-Fi Enabled Zebra Barcode Scanners",
+                "The solution runs on Zebra handheld mobile computers — affordable, durable, and wireless. Workers move freely across the warehouse floor without cables or fixed terminals. The custom AOC app runs natively on the device, providing a simple, purpose-built interface that requires minimal training."
+                ),
+                (
+                "&#128203;",
+                "Paperless Pick Lists on the Scanner",
+                "Forget printing pick tickets. The full pick list loads directly on the handheld scanner. Workers simply select their picking number and start scanning — the device guides them through each item. This eliminates the cost and delay of printing, and removes the risk of lost or misread paper tickets."
+                ),
+                (
+                "&#128230;",
+                "Inbound &amp; Outbound Order Management",
+                "Track every order across its full warehouse lifecycle. Whether items are coming in from a supplier or going out to a customer, every movement is recorded and visible. The system distinguishes between inbound receiving operations and outbound fulfillment so nothing gets confused between the two."
+                ),
+                (
+                "&#9881;",
+                "Task Assignment &amp; Workforce Coordination",
+                "Warehouse managers can assign specific tasks — picking, receiving, or replenishment — to individual scanners or distribute work across multiple devices simultaneously. This keeps the team coordinated, prevents duplication of effort, and makes it easy to balance workloads during busy periods."
+                ),
+                (
+                "&#128200;",
+                "Real-Time Status Monitoring",
+                "Managers get a live view of every active task and order. At any moment you can see which picks are in progress, which are complete, and which have stalled. Problems are visible immediately — before they delay a shipment or create a customer service issue."
+                ),
+                (
+                "&#128279;",
+                "QuickBooks Sync",
+                "Selected activities sync back to QuickBooks automatically. Inventory adjustments, received stock, and fulfilled orders update your QuickBooks records without any manual re-entry. Your books stay accurate, your inventory stays current, and your team saves hours of administrative work every week."
+                )
+                })
+                {
+                    <div class="aoc-opl-feature mb-4 p-4 border rounded">
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="aoc-opl-feature-icon">@Html.Raw(icon)</span>
+                            <div>
+                                <h5 class="fw-bold mb-2">@Html.Raw(title)</h5>
+                                <p class="text-muted mb-0">@Html.Raw(body)</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top:1.5rem;">
+
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">See it in action</h5>
+                            <p class="text-muted small mb-3">
+                                Schedule a free demo and see how the Barcode Solution fits your warehouse workflow.
+                            </p>
+                            <a class="btn btn-primary w-100 mb-2"
+                               asp-controller="Contact" asp-action="Index">Request a free demo</a>
+                            <a class="btn btn-outline-secondary w-100"
+                               asp-controller="Contact" asp-action="Index">Talk to an expert</a>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 bg-light mb-3">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold mb-3">Compatible with</h6>
+                            @foreach (var item in new[] {
+                            "QuickBooks Desktop / Online",
+                            "Zebra handheld scanners",
+                            "Wi-Fi warehouse environments",
+                            "Cross platforms back-office systems"
+                            })
+                            {
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="text-success fw-bold">&#10003;</span>
+                                    <span class="small">@item</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    @if (others.Any())
+                    {
+                        <div class="card border-0 bg-light">
+                            <div class="card-body p-4">
+                                <h6 class="fw-bold mb-3">Other solutions</h6>
+                                @foreach (var s in others)
+                                {
+                                    <a asp-controller="Solutions" asp-action="Detail"
+                                       asp-route-slug="@s.Slug"
+                                       class="d-block text-decoration-none border-bottom pb-2 mb-2">
+                                        <small class="text-muted d-block">@s.Badge</small>
+                                        <span class="text-dark fw-semibold small">@s.Title</span>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="aoc-cta-band py-5">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h2 class="text-white fw-bold mb-1">Ready to modernize your warehouse operations?</h2>
+                <p class="text-white-50 mb-0">
+                    Get a free demo and see how barcode scanning transforms your fulfillment process.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-light btn-lg px-4"
+                   asp-controller="Contact" asp-action="Index">Request a free demo</a>
+            </div>
+        </div>
+    </div>
+</section>

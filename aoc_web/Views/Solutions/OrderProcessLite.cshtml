@@ -1,0 +1,234 @@
+﻿@model aoc_web.Models.Solution
+@{
+    ViewData["Title"] = "Order Process Lite";
+    var others = ViewBag.OtherSolutions as List<aoc_web.Models.Solution> ?? new();
+}
+
+<!-- HERO -->
+<section class="aoc-page-hero aoc-page-hero-opl py-0 border-bottom">
+    <div class="aoc-opl-hero-inner">
+        <div class="aoc-opl-hero-overlay"></div>
+        <div class="container py-5 position-relative" style="z-index:1;">
+            <div class="row align-items-center min-vh-40">
+                <div class="col-lg-7">
+                    <p class="aoc-eyebrow text-white opacity-75 mb-2">
+                        <a asp-controller="Solutions" asp-action="Index" class="text-white text-decoration-none opacity-75">Solutions</a>
+                        &rsaquo; Sales &amp; Inventory
+                    </p>
+                    <h1 class="display-5 fw-bold text-white mb-3">Order Process Lite</h1>
+                    <p class="lead text-white mb-4" style="opacity:.9;">
+                        A flexible, end-to-end order management platform built by AOC — designed to eliminate billing errors,
+                        accelerate fulfillment, and scale alongside your business.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-light px-4" asp-controller="Contact" asp-action="Index">Request a demo</a>
+                        <a class="btn btn-outline-light px-4" href="#features">See features</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT IS OPL -->
+<section class="py-5 border-bottom">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <p class="aoc-eyebrow">What is Order Process Lite?</p>
+                <h2 class="fw-bold mb-3">The Right Software for Growing Businesses</h2>
+                <p class="text-muted">
+                    Finding the right software solution for your company is challenging — you need a system that is
+                    flexible, easy to use, and capable of adapting as your business grows. Order Process Lite (OPL),
+                    developed by Alpha &amp; Omega Computer, is built to meet exactly those challenges.
+                </p>
+                <p class="text-muted">
+                    OPL gives businesses the tools to improve sales order processing efficiency, eliminate billing
+                    errors, and deliver the highest level of customer satisfaction — directly contributing to
+                    increased revenue and operational confidence.
+                </p>
+                <p class="text-muted">
+                    Whether you run it as a <strong>standalone system</strong> or as an <strong>add-on to QuickBooks</strong>,
+                    OPL fits seamlessly into your existing workflow without disrupting what already works.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    @foreach (var stat in new[] {
+                    ("Standalone or Add-on", "Runs independently or integrates directly with QuickBooks Desktop / Online", "&#128279;"),
+                    ("End-to-End Coverage", "From order entry through invoicing, picking, packing, and receiving", "&#9654;"),
+                    ("Built-in Automation", "Live status updates and automated fulfillment workflows reduce manual work", "&#9889;"),
+                    ("Role-based Access", "Layered permissions ensure every user sees and does exactly what they should", "&#128274;")
+                    })
+                    {
+                        <div class="col-12 col-sm-6">
+                            <div class="card h-100 border-0 bg-light p-3">
+                                <span class="fs-3 mb-2">@Html.Raw(stat.Item3)</span>
+                                <h6 class="fw-bold mb-1">@stat.Item1</h6>
+                                <p class="text-muted small mb-0">@stat.Item2</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-5 bg-light border-bottom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="aoc-eyebrow">How it works</p>
+            <h2 class="fw-bold">A Complete Order Lifecycle — Automated</h2>
+            <p class="text-muted mx-auto" style="max-width:560px;">
+                OPL guides every order through a structured, automated workflow from the moment a customer places
+                an order to the moment it ships and gets invoiced.
+            </p>
+        </div>
+        <div class="row g-0 aoc-opl-steps">
+            @{
+                var steps = new[] {
+            ("01", "Order Entry", "Sales team enters orders with real-time inventory availability checks — no more overselling or manual stock lookups."),
+            ("02", "Inventory Check", "OPL automatically verifies stock levels and flags low-inventory items before the order is confirmed."),
+            ("03", "Pick &amp; Pack", "Warehouse staff receive clear pick lists. Packing status is tracked and updated live so nothing gets lost between stations."),
+            ("04", "Shipping", "Shipping status updates propagate instantly across the system so your team always knows where every order stands."),
+            ("05", "Billing &amp; Invoice", "Invoices are generated automatically based on what was actually shipped — eliminating billing discrepancies and manual entry errors."),
+            ("06", "Reporting", "Sales reports surface the data managers need: team performance, top products, and most profitable transactions.")
+            };
+            }
+            @foreach (var (num, title, desc) in steps)
+            {
+                <div class="col-12 col-md-6 col-lg-4 aoc-opl-step p-4 border">
+                    <span class="aoc-opl-step-num">@num</span>
+                    <h5 class="fw-bold mt-3 mb-2">@Html.Raw(title)</h5>
+                    <p class="text-muted small mb-0">@desc</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="py-5 border-bottom" id="features">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <p class="aoc-eyebrow">Features</p>
+                <h2 class="fw-bold mb-4">Everything Your Order Operations Need</h2>
+
+                @foreach (var feature in new[] {
+                (
+                "Simple Order Entry with Live Inventory",
+                "&#128203;",
+                "An intuitive order entry interface gives your sales team an at-a-glance view of inventory stock status and availability. Live status updates keep transactions accurate and prevent overselling — no more tab-switching between systems to check stock."
+                ),
+                (
+                "Automated Billing &amp; Invoicing",
+                "&#128176;",
+                "OPL categorizes sold and shipped products into invoices automatically, applying the correct price points throughout the entire order cycle. Users can visualize the actual status of every order at any point — and billing happens based on what shipped, not what was ordered, eliminating discrepancies."
+                ),
+                (
+                "Order Fulfillment Tracking",
+                "&#128230;",
+                "Follow every order through its full fulfillment journey — picking, packing, shipping, and invoicing — all tracked in one place. Managers get an instant overview of where every order stands without chasing down warehouse staff or checking spreadsheets."
+                ),
+                (
+                "Permission &amp; Role Management",
+                "&#128274;",
+                "Layered permission controls let administrators define exactly what each user can see and do within the system. Role assignments can be elevated or restricted at any time, keeping sensitive pricing, discount, and reporting data accessible only to the right people."
+                ),
+                (
+                "Purchase Order &amp; Receiving",
+                "&#128666;",
+                "Manage the full purchasing cycle alongside your sales operations. Create purchase orders, receive inventory against them, and have stock levels update automatically — keeping your inventory accurate without double entry."
+                ),
+                (
+                "Sales &amp; Performance Reports",
+                "&#128200;",
+                "Built-in sales reports give managers the visibility they need: monitor sales team performance, analyze the most profitable transactions, and identify your best-selling products. Export-ready data means your reports are always presentation-ready."
+                )
+                })
+                {
+                    <div class="aoc-opl-feature mb-4 p-4 border rounded">
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="aoc-opl-feature-icon">@Html.Raw(feature.Item2)</span>
+                            <div>
+                                <h5 class="fw-bold mb-2">@Html.Raw(feature.Item1)</h5>
+                                <p class="text-muted mb-0">@Html.Raw(feature.Item3)</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top:1.5rem;">
+
+                    <!-- CTA card -->
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">See OPL in action</h5>
+                            <p class="text-muted small mb-3">Schedule a free demo with our team and see how OPL fits your business workflow.</p>
+                            <a class="btn btn-primary w-100 mb-2" asp-controller="Contact" asp-action="Index">Request a free demo</a>
+                            <a class="btn btn-outline-secondary w-100" asp-controller="Contact" asp-action="Index">Talk to an expert</a>
+                        </div>
+                    </div>
+
+                    <!-- Works with -->
+                    <div class="card border-0 bg-light mb-3">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold mb-3">Works with</h6>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="text-success fw-bold">&#10003;</span>
+                                <span class="small">QuickBooks Desktop / Online</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="text-success fw-bold">&#10003;</span>
+                                <span class="small">Standalone (no QuickBooks required)</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="text-success fw-bold">&#10003;</span>
+                                <span class="small">Cross Platforms</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other solutions -->
+                    @if (others.Any())
+                    {
+                        <div class="card border-0 bg-light">
+                            <div class="card-body p-4">
+                                <h6 class="fw-bold mb-3">Other solutions</h6>
+                                @foreach (var s in others)
+                                {
+                                    <a asp-controller="Solutions" asp-action="Detail" asp-route-slug="@s.Slug"
+                                       class="d-block text-decoration-none border-bottom pb-2 mb-2">
+                                        <small class="text-muted d-block">@s.Badge</small>
+                                        <span class="text-dark fw-semibold small">@s.Title</span>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="aoc-cta-band py-5">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h2 class="text-white fw-bold mb-1">Ready to streamline your order operations?</h2>
+                <p class="text-white-50 mb-0">Book a free demo and see Order Process Lite working with your real data.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-light btn-lg px-4" asp-controller="Contact" asp-action="Index">Request a free demo</a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -4,11 +4,22 @@
     var cats = Model.Keys.OrderBy(k => k).ToList();
 }
 
-<section class="aoc-page-hero py-5 bg-light border-bottom">
-    <div class="container">
-        <p class="aoc-eyebrow">What we offer</p>
-        <h1 class="fw-bold">I.T. Services</h1>
-        <p class="lead text-muted">From infrastructure to custom software, we cover the full technology stack.</p>
+<section class="aoc-page-hero aoc-page-hero-services py-0 border-bottom">
+    <div class="aoc-services-hero-inner">
+        <div class="aoc-services-hero-overlay"></div>
+        <div class="container py-5 position-relative" style="z-index:1;">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <p class="aoc-eyebrow mb-2" style="color:rgba(255,255,255,.75);">
+                        WHAT WE OFFER
+                    </p>
+                    <h1 class="display-5 fw-bold text-white mb-3">AOC's Service Offerings</h1>
+                    <p class="lead text-white mb-4" style="opacity:.9;">
+                        From infrastructure to custom software, we cover the full technology stack.
+                    </p>                    
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -21,22 +32,21 @@
                 foreach (var cat in cats)
                 {
                     var html = new System.Text.StringBuilder();
-                    html.Append("<div class='row g-3 pt-3'>");
+                    html.Append("<div class='row g-3 pt-3 px-2'>");
                     foreach (var svc in Model[cat])
                     {
                         html.Append("<div class='col-12 col-sm-6 col-lg-4'>");
-                        var cardClass = cat switch
+                        var svcClass = cat switch
                         {
                             "Custom Software" => "aoc-service-card-custom",
                             "QuickBooks" => "aoc-service-card-qb",
                             "IT Services" => "aoc-service-card-it",
-                            "Cloud Services" => "aoc-service-card-cloud",
-                            "Integration Services" => "aoc-service-card-integration",
+                            "Cloud Services" => "aoc-service-card-cloud",                            
                             _ => "aoc-service-card-custom"
                         };
-                        html.Append($"<div class='card h-100 border-0 shadow-sm {cardClass}'>");
-                        html.Append($"<div class='card-body'><h5 class='card-title'>{svc.Title}</h5><p class='card-text text-muted small'>{svc.Excerpt}</p></div>");
-                        html.Append($"<div class='card-footer bg-transparent border-0'><a href='/Services/Detail/{svc.Slug}' class='btn btn-sm btn-outline-primary'>Learn more</a></div>");
+                        html.Append($"<div class='card h-100 border-0 shadow-sm aoc-service-card {svcClass}' style='min-height:280px;'>");
+                        html.Append($"<div class='card-body'><h5 class='card-title'>{svc.Title}</h5><p class='card-text'>{svc.Excerpt}</p></div>");
+                        html.Append($"<div class='card-footer bg-transparent border-0'><a href='/Services/Detail/{svc.Slug}' class='btn btn-sm btn-outline-light'>Learn more</a></div>");
                         html.Append("</div></div>");
                     }
                     html.Append("</div>");

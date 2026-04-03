@@ -2,8 +2,16 @@ using Kendo.Mvc;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Devart.Data.MySql.Entity.Configuration;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<aoc_web.Data.AocDbContext>(options =>
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        o => o.CommandTimeout(30)
+    )
+);
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddMvc().AddJsonOptions(options =>
@@ -20,6 +28,8 @@ builder.Services.AddAuthentication("AdminCookie")
 builder.Services.AddAuthorization(o =>
     o.AddPolicy("AdminPolicy", p => p.RequireAuthenticatedUser()));
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddMemoryCache();
+builder.Services.AddScoped<aoc_web.Services.ContentBlockService>();
 
 var app = builder.Build();
 
@@ -28,7 +38,13 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
-app.UseHttpsRedirection();
+
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor
+                     | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto
+});
+//app.UseHttpsRedirection();  //alb handles this
 app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();

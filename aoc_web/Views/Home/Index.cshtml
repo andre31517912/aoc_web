@@ -2,28 +2,51 @@
 @{ ViewData["Title"] = "Home"; }
 
 <!-- HERO -->
-<section class="aoc-hero">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6">
-                <p class="aoc-eyebrow">Since 1987 &middot; Servicing the Greater Los Angeles Area</p>
-                <h1 class="display-5 fw-bold mb-3">I.T. Solutions Built for Your Business</h1>
-                <p class="lead text-muted mb-4">Custom software, QuickBooks consulting, managed IT, and cloud services — delivered by a team with 35+ years of experience.</p>
-                <div class="d-flex gap-2 flex-wrap">
-                    <a class="btn btn-primary btn-lg" asp-controller="Services" asp-action="Index">Explore Services</a>
-                    <a class="btn btn-outline-secondary btn-lg" asp-controller="Solutions" asp-action="Index">View Solutions</a>
-                </div>
-            </div>
-            <div class="col-lg-6 mt-4 mt-lg-0">
-                <div class="aoc-stat-grid">
-                    <div class="aoc-stat"><span class="aoc-stat-num">@(DateTime.Now.Year - 1987)+</span><span class="aoc-stat-label">Years in business</span></div>
-                    <div class="aoc-stat"><span class="aoc-stat-num">500+</span><span class="aoc-stat-label">Clients served</span></div>
-                    <div class="aoc-stat"><span class="aoc-stat-num">100%</span><span class="aoc-stat-label">US-based support</span></div>
-                    <div class="aoc-stat"><span class="aoc-stat-num">360°</span><span class="aoc-stat-label">IT coverage</span></div>
+<section class="aoc-hero-full">
+    <div class="aoc-hero-full__overlay"></div>
+    <div class="container aoc-hero-full__content">
+        <div class="row">
+            <div class="col-12">
+                <p class="aoc-eyebrow aoc-eyebrow--light mb-3">
+                    Alpha &amp; Omega Computer &middot; Est. 1987
+                </p>
+                <h1 class="aoc-hero-full__heading">
+                    <span class="aoc-hero-full__heading-accent">Technology</span> that works<br />
+                    as hard as your business
+                </h1>
+                <p class="aoc-hero-full__sub">
+                    For over @(DateTime.Now.Year - 1987) years, AOC has been building custom software, managing IT infrastructure,
+                    and delivering cloud solutions for businesses across Greater Los Angeles.
+                    We handle the technology so you can focus on what you do best.
+                </p>
+                <div class="d-flex gap-3 flex-wrap mt-4">
+                    <a class="btn btn-light btn-lg px-4"
+                       asp-controller="Services" asp-action="Index">See what we do</a>
+                    <a class="btn btn-outline-light btn-lg px-4"
+                       asp-controller="Contact" asp-action="Index">Talk to our team</a>
                 </div>
             </div>
         </div>
+
+        <!-- Stats row — always full width, always below heading -->
+        <div class="row mt-5 pt-4 border-top border-white border-opacity-25 g-0">
+            @foreach (var (num, label) in new[] {
+            ($"{DateTime.Now.Year - 1987}+", "Years in business"),
+            ("500+",  "Clients served"),
+            ("100%",  "US-based support"),
+            ("Full",  "All-around IT coverage")
+            })
+            {
+                <div class="col-6 col-md-3">
+                    <div class="aoc-hero-full__stat">
+                        <span class="aoc-hero-full__stat-num">@num</span>
+                        <span class="aoc-hero-full__stat-label">@label</span>
+                    </div>
+                </div>
+            }
+        </div>
     </div>
+
 </section>
 
 <!-- TECH PARTNERS -->

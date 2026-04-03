@@ -15,8 +15,16 @@ namespace aoc_web.Controllers
         {
             var sol = SampleData.Solutions.FirstOrDefault(s => s.Slug == slug);
             if (sol == null) return NotFound();
-            ViewBag.OtherSolutions = SampleData.Solutions.Where(s => s.Slug != slug && s.IsActive).ToList();
+            ViewBag.OtherSolutions = SampleData.Solutions
+                .Where(s => s.Slug != slug && s.IsActive).ToList();
             ViewData["Title"] = sol.Title;
+
+            if (slug == "order-process-lite")
+                return View("~/Views/Solutions/OrderProcessLite.cshtml", sol);
+
+            if (slug == "inventory-barcode-solution")
+                return View("~/Views/Solutions/InventoryBarcode.cshtml", sol);
+
             return View(sol);
         }
     }
