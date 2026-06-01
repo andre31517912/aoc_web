@@ -7,6 +7,8 @@ namespace aoc_web.Controllers
     {
         public IActionResult Index()
         {
+            ViewData["Title"] = "I.T. Services | Custom Software, Managed IT & Cloud";
+            ViewData["Description"] = "AOC IT provides custom software, QuickBooks consulting, managed IT, cloud services, and more for businesses in Greater Los Angeles.";
             var grouped = SampleData.Services
                 .Where(s => s.IsActive)
                 .OrderBy(s => s.SortOrder)

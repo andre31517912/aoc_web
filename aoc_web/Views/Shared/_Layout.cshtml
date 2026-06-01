@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@(ViewData["Title"] != null ? $"{ViewData["Title"]} - AOC IT" : "AOC IT | Alpha & Omega Computer")</title>
+    <meta name="description" content="@(ViewData["Description"] != null ? ViewData["Description"].ToString() : "Alpha & Omega Computer provides custom software development, QuickBooks consulting, managed IT services, and AWS cloud solutions for businesses in Greater Los Angeles since 1987.")" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://aocit.com@(Context.Request.Path)" />
     <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="~/favicon.ico" />
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css" asp-append-version="true" />

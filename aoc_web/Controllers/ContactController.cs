@@ -26,7 +26,8 @@ namespace aoc_web.Controllers
 
         public IActionResult Index()
         {
-            ViewData["Title"] = "Contact Us";
+            ViewData["Title"] = "Contact AOC IT | Free Consultation | Los Angeles";
+            ViewData["Description"] = "AOC IT provides custom software, QuickBooks consulting, managed IT, cloud services, and more for businesses in Greater Los Angeles.";
             return View(new ContactSubmission());
         }
 

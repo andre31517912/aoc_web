@@ -21,6 +21,9 @@ namespace aoc_web.Controllers
 
         public async Task<IActionResult> Index()
         {
+            ViewData["Title"] = "AOC | Business Technology Solutions Since 1987";
+            ViewData["Description"] = "Alpha & Omega Computer provides custom software development, QuickBooks consulting, managed IT services, and AWS cloud solutions for businesses in Greater Los Angeles since 1987.";
+
             var blocks = await _content.GetPageAsync("home");
 
             var vm = new HomeViewModel

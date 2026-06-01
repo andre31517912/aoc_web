@@ -7,7 +7,8 @@ namespace aoc_web.Controllers
     {
         public IActionResult Index()
         {
-            ViewData["Title"] = "About Us";
+            ViewData["Title"] = "About AOC | Alpha & Omega Computer Since 1987";
+            ViewData["Description"] = "Alpha & Omega Computer provides custom software development, QuickBooks consulting, managed IT services, and AWS cloud solutions for businesses in Greater Los Angeles since 1987.";
             return View();
         }
 
