@@ -26,21 +26,30 @@
                 }
             </div>
             <div class="col-lg-4">
-                @(Html.Kendo().PanelBar()
-                    .Name("sol-sidebar")
-                    .ExpandMode(PanelBarExpandMode.Single)
-                    .Items(items => {
-                        items.Add().Text("Get a demo").Expanded(true).Content(
-                            "<div class='p-2'><p class='text-muted small'>See how this solution fits your workflow.</p><a class='btn btn-primary w-100' href='/Contact'>Request a demo</a></div>");
-                        if (others.Any())
-                        {
-                            var links = string.Concat(others.Select(s => $"<a class='d-block py-2 px-3 text-decoration-none border-bottom' href='/Solutions/Detail/{s.Slug}'><small class='text-muted d-block'>{s.Badge}</small>{s.Title}</a>"));
-                            items.Add().Text("Other solutions").Content($"<div class='p-1'>{links}</div>");
-                        }
-                    })
-                )
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Get a demo</h5>
+                        <p class="text-muted small">See how this solution fits your workflow.</p>
+                        <a class="btn btn-primary w-100" href="/Contact">Request a demo</a>
+                    </div>
+                </div>
+
+                @if (others.Any())
+                {
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white fw-semibold">Other solutions</div>
+                        <div class="list-group list-group-flush">
+                            @foreach (var s in others)
+                            {
+                                <a class="list-group-item list-group-item-action" href="/Solutions/Detail/@s.Slug">
+                                    <small class="text-muted d-block">@s.Badge</small>
+                                    @s.Title
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
             </div>
         </div>
     </div>
 </section>
-@section Scripts { @(Html.Kendo().DeferredScripts()) }

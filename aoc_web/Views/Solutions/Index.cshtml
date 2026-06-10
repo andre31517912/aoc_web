@@ -1,35 +1,26 @@
 @model List<aoc_web.Models.Solution>
-@{ ViewData["Title"] = "Solutions"; }
-<section class="aoc-page-hero py-5 bg-light border-bottom">
-    <div class="container"><p class="aoc-eyebrow">AOC Products</p><h1 class="fw-bold">Our Proprietary Solutions</h1></div>
-</section>
-<section class="py-5">
-    <div class="container">
-        <div class="row g-4">
-            @foreach (var sol in Model)
-            {
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body">
-                            <span class="badge bg-primary mb-2">@sol.Badge</span>
-                            <h4 class="card-title">@sol.Title</h4>
-                            <p class="text-muted small">@sol.Excerpt</p>
-                            @if (sol.Features.Any())
-                            {
-                                <ul class="list-unstyled small">
-                                    @foreach (var f in sol.Features)
-                                    {
-                                        <li class="mb-1"><span class="text-primary me-1">&#10003;</span>@f</li>
-                                    }
-                                </ul>
-                            }
-                        </div>
-                        <div class="card-footer bg-transparent border-0">
-                            <a asp-controller="Solutions" asp-action="Detail" asp-route-slug="@sol.Slug" class="btn btn-sm btn-outline-primary">Learn more</a>
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
-    </div>
-</section>
+<section class="aoc-phero aoc-particles-host"><div class="container">
+  <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; Solutions</p>
+  <p class="aoc-eyebrow aoc-eyebrow--light">AOC Products</p>
+  <h1>Our proprietary solutions</h1>
+  <p class="lead mb-0">Software we built &mdash; and still support &mdash; shaped around how our clients actually work.</p>
+</div></section>
+
+<section class="py-5"><div class="container"><div class="row g-4">
+  @foreach (var sol in Model)
+  {
+    <div class="col-md-6 col-lg-4"><div class="card soft h-100"><div class="card-body p-4">
+      <span class="badge bg-primary mb-2">@sol.Badge</span>
+      <h4 class="h5">@sol.Title</h4><p class="text-muted small mb-0">@sol.Excerpt</p>
+    </div><div class="card-footer bg-transparent border-0 px-4 pb-4">
+      <a class="btn btn-sm btn-outline-primary" asp-controller="Solutions" asp-action="Detail" asp-route-slug="@sol.Slug">Learn more</a>
+    </div></div></div>
+  }
+  <div class="col-md-6 col-lg-4"><div class="card soft h-100" style="border-style:dashed;background:#FBFCFF;"><div class="card-body p-4">
+    <span class="badge bg-secondary mb-2">Custom</span><h4 class="h5">Need something bespoke?</h4>
+    <p class="text-muted small">Like QSPAC&rsquo;s OPMS, we build custom systems around your exact workflow on modern technology.</p>
+  </div><div class="card-footer bg-transparent border-0 px-4 pb-4 d-flex flex-column gap-2">
+    <a class="btn btn-sm btn-primary" asp-controller="Contact" asp-action="Index">Talk to us</a>
+    <a class="btn btn-sm btn-outline-secondary" asp-controller="Insights" asp-action="Article" asp-route-slug="built-to-compete-qspac">See a real example &rarr; QSPAC</a>
+  </div></div></div>
+</div></div></section>

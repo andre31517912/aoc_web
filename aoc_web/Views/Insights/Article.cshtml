@@ -1,0 +1,67 @@
+@model aoc_web.Models.NewsArticle
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["Description"] = Model.Summary;
+    var pubDate = Model.PublishedAt?.ToString("yyyy-MM-dd") ?? "";
+    var pubDateFull = Model.PublishedAt?.ToString("MMMM d, yyyy") ?? "";
+}
+
+@section Head {
+    <meta name="keywords" content="@(Model.Category == "Client Story"
+        ? "case study, warehouse automation, custom software, ERP integration, inventory management, distribution technology, AOC"
+        : "warehouse management, distribution software, ERP integration, QuickBooks integration, SAP, NetSuite, inventory visibility, order management, barcode systems, AOC")" />
+    <meta property="og:title" content="@Model.Title" />
+    <meta property="og:description" content="@Model.Summary" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://aocit.com/Insights/Article/@Model.Slug" />
+    <meta property="article:published_time" content="@pubDate" />
+    <meta property="article:author" content="Alpha & Omega Computer" />
+    <link rel="canonical" href="https://aocit.com/Insights/Article/@Model.Slug" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Article",
+        "headline": "@Html.Raw(Model.Title?.Replace("\"","\\\"") ?? "")",
+        "description": "@Html.Raw(Model.Summary?.Replace("\"","\\\"") ?? "")",
+        "datePublished": "@pubDate",
+        "author": { "@@type": "Organization", "name": "Alpha & Omega Computer", "url": "https://aocit.com" },
+        "publisher": { "@@type": "Organization", "name": "Alpha & Omega Computer", "url": "https://aocit.com",
+            "logo": { "@@type": "ImageObject", "url": "https://aocit.com/images/AOC_Logo.png" }
+        },
+        "mainEntityOfPage": { "@@type": "WebPage", "@@id": "https://aocit.com/Insights/Article/@Model.Slug" }
+    }
+    </script>
+}
+
+<section class="aoc-article-hero py-5 border-bottom">
+  <div class="container">
+    <p class="aoc-eyebrow mb-1"><a asp-controller="Insights" asp-action="Index">Insights</a> &nbsp;&#8250;&nbsp; @(Model.Category ?? "Article")</p>
+    <small class="text-muted">@pubDateFull</small>
+    <h1 class="fw-bold mt-1">@Model.Title</h1>
+    <p class="text-muted mb-0">By @(Model.Author ?? "Alpha & Omega Computer")</p>
+  </div>
+</section>
+
+<section class="py-5"><div class="container"><div class="row g-5">
+  <div class="col-lg-8">
+    <p class="lead art-summary">@Model.Summary</p>
+    <hr class="my-4" />
+    <div class="art-body">
+      @Html.Raw(Model.Body)
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <h6 class="text-muted text-uppercase fw-bold small mb-3" style="letter-spacing:.06em;">Recent articles</h6>
+    @if (ViewBag.Recent != null)
+    {
+      foreach (aoc_web.Models.NewsArticle r in ViewBag.Recent)
+      {
+        <a asp-controller="Insights" asp-action="Article" asp-route-slug="@r.Slug"
+           class="d-block text-decoration-none text-dark border-bottom pb-2 mb-2">
+          <small class="text-muted d-block">@r.Category</small>@r.Title
+        </a>
+      }
+    }
+    <a class="btn btn-primary w-100 mt-2" asp-controller="Contact" asp-action="Index">Contact us</a>
+  </div>
+</div></div></section>

@@ -88,6 +88,7 @@ CREATE TABLE IF NOT EXISTS NewsArticles (
     Title       VARCHAR(300)    NOT NULL,
     Summary     VARCHAR(600)    NOT NULL,
     Body        LONGTEXT        NOT NULL,
+    Category    VARCHAR(50)     NULL,
     Author      VARCHAR(150)    NULL,
     PublishedAt DATETIME        NULL,
     IsPublished TINYINT(1)      NOT NULL DEFAULT 0,

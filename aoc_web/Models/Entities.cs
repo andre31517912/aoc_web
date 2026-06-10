@@ -81,6 +81,7 @@ namespace aoc_web.Models
         [Required, MaxLength(600)] public string Summary { get; set; } = string.Empty;
         [Required] public string Body { get; set; } = string.Empty;
         [MaxLength(150)] public string? Author { get; set; }
+        [MaxLength(50)] public string? Category { get; set; }
         public DateTime? PublishedAt { get; set; }
         public bool IsPublished { get; set; } = false;
         public DateTime CreatedAt { get; set; }

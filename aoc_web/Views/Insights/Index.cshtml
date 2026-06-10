@@ -1,0 +1,77 @@
+@model List<aoc_web.Models.NewsArticle>
+@{
+    ViewData["Title"] = "Insights | News & Client Stories";
+    ViewData["Description"] = "News, ideas, and client stories from Alpha & Omega Computer — warehouse automation, ERP integration, custom software, and cloud solutions for distributors and manufacturers.";
+}
+
+@section Head {
+    <meta name="keywords" content="warehouse automation, distribution software, ERP integration, QuickBooks consulting, custom software development, managed IT services, AWS cloud, barcode systems, inventory management, SAP integration, NetSuite integration" />
+    <meta property="og:title" content="Insights | Alpha & Omega Computer" />
+    <meta property="og:description" content="@ViewData["Description"]" />
+    <link rel="canonical" href="https://aocit.com/Insights" />
+}
+<section class="aoc-phero aoc-particles-host"><div class="container">
+  <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; Insights</p>
+  <p class="aoc-eyebrow aoc-eyebrow--light">Insights</p>
+  <h1>News, ideas &amp; client stories</h1>
+  <p class="lead mb-0">How we think about technology &mdash; and the results it drives for the businesses we work with.</p>
+</div></section>
+
+<section class="py-5"><div class="container"><div class="row g-5">
+  <div class="col-lg-8">
+    <div class="tabs mb-4">
+      <button class="ins-tab active" data-cat="all">All</button>
+      <button class="ins-tab" data-cat="Blog">Blog</button>
+      <button class="ins-tab" data-cat="Client Story">Client Stories</button>
+    </div>
+    <div class="row g-4">
+      @{ int ix=0; }
+      @foreach (var a in Model)
+      {
+        ix++;
+        var thumbClass = ix % 3 == 0 ? "art-thumb t3" : ix % 2 == 0 ? "art-thumb t2" : "art-thumb";
+        <div class="col-sm-6 ins-item" data-cat="@a.Category">
+          <a asp-controller="Insights" asp-action="Article" asp-route-slug="@a.Slug" class="text-decoration-none">
+            <div class="art-card">
+              <div class="@thumbClass"><span class="art-tag">@a.Category</span></div>
+              <div class="p-3">
+                <small class="text-muted">@(a.PublishedAt?.ToString("MMMM d, yyyy") ?? "Coming soon")</small>
+                <h5 class="h6 fw-bold mt-1 text-dark">@a.Title</h5>
+                <p class="small text-muted mb-0">@a.Summary</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <h6 class="text-muted text-uppercase fw-bold small mb-3" style="letter-spacing:.06em;">Recent</h6>
+    @foreach (var a in Model.Take(3))
+    {
+      <a asp-controller="Insights" asp-action="Article" asp-route-slug="@a.Slug"
+         class="d-block text-decoration-none text-dark border-bottom pb-2 mb-2">
+        <small class="text-muted d-block">@a.Category</small>@a.Title
+      </a>
+    }
+    <div class="card soft mt-3"><div class="card-body">
+      <h6 class="fw-bold mb-1">Have a project?</h6>
+      <p class="small text-muted">Let&rsquo;s talk about what a tailored system looks like for you.</p>
+      <a class="btn btn-primary btn-sm w-100" asp-controller="Contact" asp-action="Index">Contact us</a>
+    </div></div>
+  </div>
+</div></div></section>
+
+@section Scripts {
+<script>
+document.addEventListener('click', function(e) {
+  var tab = e.target.closest('.ins-tab');
+  if (!tab) return;
+  var cat = tab.getAttribute('data-cat');
+  document.querySelectorAll('.ins-tab').forEach(function(t){ t.classList.toggle('active', t === tab); });
+  document.querySelectorAll('.ins-item').forEach(function(it){
+    it.style.display = (cat === 'all' || it.getAttribute('data-cat') === cat) ? '' : 'none';
+  });
+});
+</script>
+}

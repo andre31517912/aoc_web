@@ -1,7 +1,3 @@
 @model int?
 
-@(Html.Kendo().IntegerTextBoxFor(m => m)
-      .HtmlAttributes(new { style = "width:100%", title = Html.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName("")})
-      .Min(int.MinValue)
-      .Max(int.MaxValue)
-)
+@Html.TextBox("", Model, new { @class = "form-control", type = "number", step = "1", min = int.MinValue, max = int.MaxValue, title = Html.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName("") })

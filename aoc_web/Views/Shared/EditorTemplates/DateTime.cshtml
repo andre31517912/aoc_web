@@ -1,3 +1,3 @@
 @model DateTime?
 
-@(Html.Kendo().DateTimePickerFor(m => m).HtmlAttributes(new { title = Html.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName("")}))
+@Html.TextBox("", Model?.ToString("yyyy-MM-ddTHH:mm"), new { @class = "form-control", type = "datetime-local", title = Html.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName("") })

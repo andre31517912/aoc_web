@@ -1,9 +1,9 @@
-using Kendo.Mvc;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Devart.Data.MySql.Entity.Configuration;
 using Microsoft.EntityFrameworkCore;
+using aoc_web.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<aoc_web.Data.AocDbContext>(options =>
@@ -16,7 +16,6 @@ builder.Services.AddDbContext<aoc_web.Data.AocDbContext>(options =>
 builder.Services.AddControllersWithViews();
 builder.Services.AddMvc().AddJsonOptions(options =>
     options.JsonSerializerOptions.PropertyNamingPolicy = null);
-builder.Services.AddKendo(x => { x.DeferToScriptFiles = true; });
 builder.Services.AddAuthentication("AdminCookie")
     .AddCookie("AdminCookie", o =>
     {
@@ -32,6 +31,83 @@ builder.Services.AddMemoryCache();
 builder.Services.AddScoped<aoc_web.Services.ContentBlockService>();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<aoc_web.Data.AocDbContext>();
+    try
+    {
+        using var conn = db.Database.GetDbConnection();
+        conn.Open();
+
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = @"
+SELECT COUNT(*)
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = DATABASE()
+  AND TABLE_NAME = 'NewsArticles'
+  AND COLUMN_NAME = 'Category';";
+
+        var exists = Convert.ToInt32(cmd.ExecuteScalar() ?? 0) > 0;
+        if (!exists)
+        {
+            cmd.CommandText = "ALTER TABLE NewsArticles ADD COLUMN Category VARCHAR(50) NULL;";
+            cmd.ExecuteNonQuery();
+        }
+
+        var seedArticles = SampleData.NewsArticles
+            .Where(n => !string.IsNullOrWhiteSpace(n.Slug))
+            .GroupBy(n => n.Slug)
+            .Select(g => g.First())
+            .ToList();
+
+        if (seedArticles.Count > 0)
+        {
+            var seedSlugs = seedArticles.Select(n => n.Slug).ToList();
+            var existingArticles = db.NewsArticles
+                .Where(n => seedSlugs.Contains(n.Slug))
+                .ToDictionary(n => n.Slug, StringComparer.OrdinalIgnoreCase);
+
+            var utcNow = DateTime.UtcNow;
+
+            foreach (var seed in seedArticles)
+            {
+                if (existingArticles.TryGetValue(seed.Slug, out var existing))
+                {
+                    existing.Title = seed.Title;
+                    existing.Summary = seed.Summary;
+                    existing.Body = seed.Body;
+                    existing.Author = seed.Author;
+                    existing.Category = seed.Category;
+                    existing.PublishedAt = seed.PublishedAt;
+                    existing.IsPublished = seed.IsPublished;
+                    existing.UpdatedAt = utcNow;
+                    continue;
+                }
+
+                db.NewsArticles.Add(new NewsArticle
+                {
+                    Slug = seed.Slug,
+                    Title = seed.Title,
+                    Summary = seed.Summary,
+                    Body = seed.Body,
+                    Author = seed.Author,
+                    Category = seed.Category,
+                    PublishedAt = seed.PublishedAt,
+                    IsPublished = seed.IsPublished,
+                    CreatedAt = seed.CreatedAt == default ? utcNow : seed.CreatedAt,
+                    UpdatedAt = seed.UpdatedAt == default ? utcNow : seed.UpdatedAt
+                });
+            }
+
+            db.SaveChanges();
+        }
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogWarning(ex, "Unable to apply NewsArticles startup schema/seed patch.");
+    }
+}
 
 if (!app.Environment.IsDevelopment())
 {
@@ -49,11 +125,11 @@ app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseMiddleware<KendoDeferredScriptsMiddleware>();
 
 app.MapControllerRoute("service",  "Services/Detail/{slug}",  new { controller = "Services",  action = "Detail" });
 app.MapControllerRoute("solution", "Solutions/Detail/{slug}", new { controller = "Solutions", action = "Detail" });
 app.MapControllerRoute("news",     "News/Article/{slug}",     new { controller = "News",      action = "Article" });
+app.MapControllerRoute("insights", "Insights/Article/{slug}", new { controller = "Insights",  action = "Article" });
 app.MapControllerRoute("default",  "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

@@ -13,21 +13,27 @@
         <div class="row g-5">
             <div class="col-lg-8">@Html.Raw(Model.Body)</div>
             <div class="col-lg-4">
-                @(Html.Kendo().PanelBar()
-                    .Name("service-sidebar")
-                    .ExpandMode(PanelBarExpandMode.Single)
-                    .Items(items => {
-                        items.Add().Text("Request this service").Expanded(true).Content(
-                            "<div class='p-2'><p class='text-muted small'>Get in touch and we will build a plan for your business.</p><a class='btn btn-primary w-100' href='/Contact'>Contact us</a></div>");
-                        if (related.Any())
-                        {
-                            var links = string.Concat(related.Select(r => $"<a class='d-block py-2 px-3 text-decoration-none border-bottom' href='/Services/Detail/{r.Slug}'>{r.Title}</a>"));
-                            items.Add().Text("Related services").Content($"<div class='p-1'>{links}</div>");
-                        }
-                    })
-                )
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Request this service</h5>
+                        <p class="text-muted small">Get in touch and we will build a plan for your business.</p>
+                        <a class="btn btn-primary w-100" href="/Contact">Contact us</a>
+                    </div>
+                </div>
+
+                @if (related.Any())
+                {
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white fw-semibold">Related services</div>
+                        <div class="list-group list-group-flush">
+                            @foreach (var r in related)
+                            {
+                                <a class="list-group-item list-group-item-action" href="/Services/Detail/@r.Slug">@r.Title</a>
+                            }
+                        </div>
+                    </div>
+                }
             </div>
         </div>
     </div>
 </section>
-@section Scripts { @(Html.Kendo().DeferredScripts()) }

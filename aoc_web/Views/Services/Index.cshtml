@@ -1,73 +1,39 @@
 @model Dictionary<string, List<aoc_web.Models.Service>>
-@{
-    ViewData["Title"] = "Services";
-    var cats = Model.Keys.OrderBy(k => k).ToList();
-}
+@{ string G(string c){ return c switch { "Custom Software"=>"svc-custom","QuickBooks"=>"svc-qb","IT Services"=>"svc-it","Cloud Services"=>"svc-cloud", _=>"svc-custom" }; } }
 
-<section class="aoc-page-hero aoc-page-hero-services py-0 border-bottom">
-    <div class="aoc-services-hero-inner">
-        <div class="aoc-services-hero-overlay"></div>
-        <div class="container py-5 position-relative" style="z-index:1;">
-            <div class="row align-items-center">
-                <div class="col-lg-7">
-                    <p class="aoc-eyebrow mb-2" style="color:rgba(255,255,255,.75);">
-                        WHAT WE OFFER
-                    </p>
-                    <h1 class="display-5 fw-bold text-white mb-3">AOC's Service Offerings</h1>
-                    <p class="lead text-white mb-4" style="opacity:.9;">
-                        From infrastructure to custom software, we cover the full technology stack.
-                    </p>                    
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<section class="aoc-phero aoc-particles-host"><div class="container">
+  <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; Services</p>
+  <p class="aoc-eyebrow aoc-eyebrow--light">What we offer</p>
+  <h1>AOC&rsquo;s service offerings</h1>
+  <p class="lead mb-0">From infrastructure to custom software, we cover the full technology stack &mdash; one partner for the build, the integration, and the support that keeps it running.</p>
+</div></section>
 
-<section class="py-5">
-    <div class="container">
-        @(Html.Kendo().TabStrip()
-            .Name("service-tabs")
-            .Animation(a => a.Open(o => o.Fade(FadeDirection.In)))
-            .Items(tabs => {
-                foreach (var cat in cats)
-                {
-                    var html = new System.Text.StringBuilder();
-                    html.Append("<div class='row g-3 pt-3 px-2'>");
-                    foreach (var svc in Model[cat])
-                    {
-                        html.Append("<div class='col-12 col-sm-6 col-lg-4'>");
-                        var svcClass = cat switch
-                        {
-                            "Custom Software" => "aoc-service-card-custom",
-                            "QuickBooks" => "aoc-service-card-qb",
-                            "IT Services" => "aoc-service-card-it",
-                            "Cloud Services" => "aoc-service-card-cloud",                            
-                            _ => "aoc-service-card-custom"
-                        };
-                        html.Append($"<div class='card h-100 border-0 shadow-sm aoc-service-card {svcClass}' style='min-height:280px;'>");
-                        html.Append($"<div class='card-body'><h5 class='card-title'>{svc.Title}</h5><p class='card-text'>{svc.Excerpt}</p></div>");
-                        html.Append($"<div class='card-footer bg-transparent border-0'><a href='/Services/Detail/{svc.Slug}' class='btn btn-sm btn-outline-light'>Learn more</a></div>");
-                        html.Append("</div></div>");
-                    }
-                    html.Append("</div>");
-                    tabs.Add().Text(cat).Content(html.ToString()).Selected(cat == cats.First());
-                }
-            })
-        )
-    </div>
-</section>
+<section class="py-5"><div class="container">
+  <p class="aoc-eyebrow">Core services</p><h2 class="fw-bold mb-4">End to end across your stack</h2>
+  <div class="row g-3">
+    @foreach (var kv in Model){ foreach (var s in kv.Value){
+      <div class="col-md-6 col-lg-3"><div class="card h-100 svc @G(s.Category)">
+        <div class="card-body"><h5 class="card-title h6">@s.Title</h5><p class="card-text small">@s.Excerpt</p></div>
+        <div class="card-footer bg-transparent border-0"><a class="btn btn-sm btn-outline-light" asp-controller="Services" asp-action="Detail" asp-route-slug="@s.Slug">Learn more</a></div>
+      </div></div>
+    }}
+  </div>
+</div></section>
 
-<section class="aoc-cta-band py-4">
-    <div class="container">
-        <div class="row align-items-center g-3">
-            <div class="col-lg-8">
-                <h4 class="text-white mb-0">Not sure which service you need?</h4>
-            </div>
-            <div class="col-lg-4 text-lg-end">
-                <a class="btn btn-light" asp-controller="Contact" asp-action="Index">Talk to an expert</a>
-            </div>
-        </div>
-    </div>
-</section>
+<section class="py-5 bg-light"><div class="container">
+  <p class="aoc-eyebrow">How we work</p><h2 class="fw-bold mb-4">A consultative process, not a sales pitch</h2>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="card soft h-100"><div class="card-body"><span class="stepn">01</span><h3 class="h6 fw-bold mt-2">Understand</h3><p class="small text-muted mb-0">We start with your operation and goals &mdash; what&rsquo;s slowing you down.</p></div></div></div>
+    <div class="col-md-4"><div class="card soft h-100"><div class="card-body"><span class="stepn">02</span><h3 class="h6 fw-bold mt-2">Build &amp; integrate</h3><p class="small text-muted mb-0">Proven systems where they fit, custom software where they don&rsquo;t.</p></div></div></div>
+    <div class="col-md-4"><div class="card soft h-100"><div class="card-body"><span class="stepn">03</span><h3 class="h6 fw-bold mt-2">Support</h3><p class="small text-muted mb-0">US-based, ongoing support &mdash; we maintain what we build.</p></div></div></div>
+  </div>
+</div></section>
 
-@section Scripts { @(Html.Kendo().DeferredScripts()) }
+<section class="py-5 bg-white border-top"><div class="container">
+  <p class="aoc-eyebrow">Built by AOC</p><h2 class="fw-bold mb-2">Solutions We&rsquo;ve Built</h2>
+  <p class="text-muted mb-4" style="max-width:700px;">Solutions that we have built and still support &mdash; proprietary software designed by AOC and deployed across hundreds of businesses.</p>
+  <div class="row g-3">
+    <div class="col-md-6"><div class="card soft h-100"><div class="card-body p-4"><span class="badge bg-primary mb-2">Sales &amp; Inventory</span><h4 class="h5">Order Process Lite</h4><p class="text-muted small mb-3">A full order management platform &mdash; sales entry, billing, inventory, picking, packing, and purchasing. Runs standalone or as a QuickBooks add-on.</p><a class="btn btn-sm btn-outline-primary" asp-controller="Solutions" asp-action="Detail" asp-route-slug="order-process-lite">Learn more</a></div></div></div>
+    <div class="col-md-6"><div class="card soft h-100"><div class="card-body p-4"><span class="badge bg-primary mb-2">Warehouse</span><h4 class="h5">Inventory Barcode Solution</h4><p class="text-muted small mb-3">A warehouse barcode app on Wi-Fi Zebra scanners &mdash; paperless pick lists, real-time inventory sync, and QuickBooks Desktop integration.</p><a class="btn btn-sm btn-outline-primary" asp-controller="Solutions" asp-action="Detail" asp-route-slug="inventory-barcode-solution">Learn more</a></div></div></div>
+  </div>
+</div></section>

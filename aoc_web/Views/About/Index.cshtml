@@ -1,62 +1,35 @@
+@{ var years = DateTime.Now.Year - 1987; }
+<section class="aoc-phero aoc-particles-host"><div class="container">
+  <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; About</p>
+  <p class="aoc-eyebrow aoc-eyebrow--light">Since 1987</p>
+  <h1>About Alpha &amp; Omega Computer</h1>
+  <p class="lead mb-0">@years years of building software and IT solutions for businesses across Greater Los Angeles.</p>
+</div></section>
 
-<section class="aoc-page-hero aoc-page-hero-about py-5 border-bottom">
-    <div class="container"><p class="aoc-eyebrow">Since 1987</p><h1 class="fw-bold">About Alpha &amp; Omega Computer</h1></div>
-</section>
-<section class="py-5">
-    <div class="container">
-        <div class="row g-5 align-items-start">
-            <div class="col-lg-8">
-                <p class="aoc-eyebrow">Our mission</p>
-                <h2 class="fw-bold">Maximizing Your Productivity &amp; Profitability</h2>
-                <p>For over 39 years, Alpha and Omega Computer has been developing software and providing I.T. solutions for small, medium, and enterprise-level businesses. Our mission is to deliver the latest technology, consulting, software, and services as a highly cost-effective solution.</p>
-                <p>Each member of our team possesses a mix of professional experience, education, and technological expertise which allows us to tackle a wide range of technology challenges across manufacturing, wholesale, retail, pharmaceutical, and many other sectors.</p>
-                <a class="btn btn-primary" asp-controller="Contact" asp-action="Index">Work with us</a>
-            </div>
-            <div class="col-lg-4">
-                <div class="row g-3">
-                    @foreach (var item in new[] { ("1987", "Year founded"), ("39+", "Years in business"), ("500+", "Clients served"), ("LA", "Greater Los Angeles") })
-                    {
-                        <div class="col-6">
-                            <div class="card border-0 bg-light text-center p-3">
-                                <span class="fw-bold text-primary fs-3">@item.Item1</span>
-                                <small class="text-muted">@item.Item2</small>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<section class="py-5 bg-light">
-    <div class="container">
-        <p class="aoc-eyebrow">Industries we serve</p>
-        <h2 class="fw-bold mb-4">Proven Across Multiple Sectors</h2>
-        <div class="row g-3">
-            @foreach (var i in new[] {
-                ("Manufacturing","Production lines, MRP integrations, inventory management."),
-                ("Wholesale","Order management & automation, barcode warehousing, QuickBooks integration."),
-                ("Retail","POS integrations, e-commerce automation, multi-channel fulfillment."),
-                ("Pharmaceutical","Inventory tracking, secure data management, customizable IT support."),
-                ("Food Distributor","Selling portal, sales and purchase process automation."),
-                ("Professional Services","CRM integrations, billing automation, managed IT and cloud services.")
-            })
-            {
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">@i.Item1</h5>
-                            <p class="card-text text-muted small">@i.Item2</p>
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
-    </div>
-</section>
-<section class="aoc-cta-band py-4">
-    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
-        <h4 class="text-white mb-0">See what our clients say</h4>
-        <a class="btn btn-light" asp-controller="About" asp-action="Reviews">Read client reviews</a>
-    </div>
-</section>
+<section class="py-5"><div class="container"><div class="row g-5 align-items-start">
+  <div class="col-lg-8">
+    <p class="aoc-eyebrow">Our mission</p><h2 class="fw-bold mb-3">Maximizing your productivity &amp; profitability</h2>
+    <p class="text-muted">For over @years years, Alpha and Omega Computer has developed software and provided I.T. solutions for small, medium, and enterprise-level businesses. Our mission is to deliver the latest technology, consulting, software, and services as a highly cost-effective solution.</p>
+    <p class="text-muted">Each member of our team brings a mix of professional experience, education, and technological expertise &mdash; letting us tackle challenges across manufacturing, wholesale, retail, pharmaceutical, and many other sectors.</p>
+    <a class="btn btn-primary mt-2" asp-controller="Contact" asp-action="Index">Work with us</a>
+  </div>
+  <div class="col-lg-4"><div class="row g-3">
+    <div class="col-6"><div class="statcard"><span class="n">1987</span><div class="small text-muted mt-1">Year founded</div></div></div>
+    <div class="col-6"><div class="statcard"><span class="n">@(years)+</span><div class="small text-muted mt-1">Years</div></div></div>
+    <div class="col-6"><div class="statcard"><span class="n">500+</span><div class="small text-muted mt-1">Clients</div></div></div>
+    <div class="col-6"><div class="statcard"><span class="n">LA</span><div class="small text-muted mt-1">Greater L.A.</div></div></div>
+  </div></div>
+</div></div></section>
+
+<section class="py-5 bg-light"><div class="container">
+  <p class="aoc-eyebrow">Industries we serve</p>
+  <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2"><h2 class="fw-bold mb-0">Proven across multiple sectors</h2><small class="text-muted">Hover to pause &middot; scroll to explore &rarr;</small></div>
+  <div class="ind-marq"><div class="ind-track">
+    <div class="ind-slide"><div class="card h-100 soft ind-card"><div class="ind-img" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);"><svg viewBox="0 0 64 64"><path d="M6 52h52M12 52V26l11 7v-7l11 7v-7l8 6v20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="card-body"><h5 class="h6">Manufacturing</h5><p class="text-muted small mb-0">Production lines, MRP, inventory management.</p></div></div></div>
+    <div class="ind-slide"><div class="card h-100 soft ind-card"><div class="ind-img" style="background:linear-gradient(135deg,#0e7490,#06b6d4);"><svg viewBox="0 0 64 64"><path d="M10 24h44v26H10zM10 24l6-10h32l6 10M24 24v8h16v-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="card-body"><h5 class="h6">Wholesale</h5><p class="text-muted small mb-0">Order automation, barcode warehousing.</p></div></div></div>
+    <div class="ind-slide"><div class="card h-100 soft ind-card"><div class="ind-img" style="background:linear-gradient(135deg,#9a3412,#f59e0b);"><svg viewBox="0 0 64 64"><path d="M16 22h32l-3 28H19zM22 22v-4a10 10 0 0 1 20 0v4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="card-body"><h5 class="h6">Retail</h5><p class="text-muted small mb-0">POS, e-commerce, multi-channel fulfillment.</p></div></div></div>
+    <div class="ind-slide"><div class="card h-100 soft ind-card"><div class="ind-img" style="background:linear-gradient(135deg,#4c1d95,#7c3aed);"><svg viewBox="0 0 64 64"><rect x="24" y="14" width="16" height="36" rx="8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M24 32h16M32 22v8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="card-body"><h5 class="h6">Pharmaceutical</h5><p class="text-muted small mb-0">Inventory tracking, secure data, IT support.</p></div></div></div>
+    <div class="ind-slide"><div class="card h-100 soft ind-card"><div class="ind-img" style="background:linear-gradient(135deg,#065f46,#10b981);"><svg viewBox="0 0 64 64"><path d="M20 14c-6 6-6 18 0 24M20 14c6 6 6 18 0 24M20 38v12M40 18a8 8 0 0 1 0 16h-2v16h6V34" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="card-body"><h5 class="h6">Food Distribution</h5><p class="text-muted small mb-0">Selling portal, sales &amp; purchase automation.</p></div></div></div>
+    <div class="ind-slide"><div class="card h-100 soft ind-card"><div class="ind-img" style="background:linear-gradient(135deg,#155e75,#3560D7);"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 50c0-9 7-14 16-14s16 5 16 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="card-body"><h5 class="h6">Professional Services</h5><p class="text-muted small mb-0">CRM, billing automation, managed IT &amp; cloud.</p></div></div></div>
+  </div></div>
+</div></section>

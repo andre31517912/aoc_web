@@ -1,100 +1,76 @@
 @model aoc_web.Models.ContactSubmission
 @{ ViewData["Title"] = "Contact Us"; }
-<section class="aoc-page-hero aoc-page-hero-contact py-0 border-bottom">
-    <div class="container"><p class="aoc-eyebrow">Get in touch</p><h1 class="fw-bold">Contact Us</h1></div>
-</section>
-<section class="py-5">
-    <div class="container">
-        <div class="row g-5">
-            <div class="col-lg-7">
-                @if (TempData["Success"] != null)
-                {
-                    <div class="alert alert-success">&#10003; @TempData["Success"]</div>
-                }
+<section class="aoc-phero aoc-particles-host"><div class="container">
+  <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; Contact</p>
+  <p class="aoc-eyebrow aoc-eyebrow--light">Get in touch</p>
+  <h1>Contact us</h1>
+  <p class="lead mb-0">Tell us what&rsquo;s slowing you down &mdash; we&rsquo;ll help you figure out the fix.</p>
+</div></section>
 
-                @if (TempData["Error"] != null)
-                {
-                    <div class="alert alert-danger">@TempData["Error"]</div>
-                }
-
-                <h4 class="mb-4">Send us a message</h4>
-                <form method="post" asp-action="Submit" asp-controller="Contact">
-                    @Html.AntiForgeryToken()
-                    <!-- Honeypot — hidden from real users, bots fill it in -->
-                    <div style="display:none !important;" aria-hidden="true">
-                        <input type="text" name="Website" tabindex="-1" autocomplete="off" />
-                    </div>
-                    <input type="hidden" name="FormLoadTime"
-                           value="@DateTimeOffset.UtcNow.ToUnixTimeSeconds()" />
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Full name <span class="text-danger">*</span></label>
-                        <input asp-for="FullName" class="form-control" placeholder="Jane Smith" />
-                        <span asp-validation-for="FullName" class="text-danger small"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Email address <span class="text-danger">*</span></label>
-                        <input asp-for="Email" type="email" class="form-control" placeholder="jane@company.com" />
-                        <span asp-validation-for="Email" class="text-danger small"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Phone <span class="text-muted fw-normal">(optional)</span></label>
-                        <input asp-for="Phone" type="tel" class="form-control" placeholder="(626) 555-0100" />
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Company <span class="text-muted fw-normal">(optional)</span></label>
-                        <input asp-for="Company" class="form-control" placeholder="Acme Corp" />
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Subject</label>
-                        @(Html.Kendo().DropDownListFor(m => m.Subject)
-                            .BindTo(new List<string> {
-                        "General inquiry",
-                        "Custom software",
-                        "QuickBooks consulting",
-                        "Managed IT services",
-                        "Cloud / AWS",
-                        "Order Process Lite demo",
-                        "Inventory Barcode demo",
-                        "VoIP setup",
-                        "Website design",
-                        "Other"
-                        })
-                            .OptionLabel("Select a subject...")
-                            .HtmlAttributes(new { @class = "w-100" })
-                            )
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Message <span class="text-danger">*</span></label>
-                        <textarea asp-for="Message" class="form-control" rows="6"
-                                  placeholder="Tell us about your project or question..."></textarea>
-                        <span asp-validation-for="Message" class="text-danger small"></span>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary px-4">Send message</button>
-                </form>
-                
-            </div>
-            <div class="col-lg-4 offset-lg-1">
-                <h5 class="fw-bold">Alpha &amp; Omega Computer</h5>
-                <p class="text-muted">1470 Valley Vista Drive, STE 102<br />Diamond Bar, CA  91765</p>
-                <h6 class="fw-semibold mt-4">Business hours</h6>
-                <p class="text-muted">Monday &ndash; Friday: 9 AM &ndash; 6 PM PT</p>
-                <h6 class="fw-semibold mt-3">Phone#:</h6>
-                <p class="text-muted"> (626) 369-8600 </p>
-                @* <div class="d-flex flex-wrap gap-2 mt-2">
-                    @foreach (var s in new[] { ("Twitter","https://twitter.com/ComputersOmega"), ("Facebook","https://www.facebook.com/AOCITUSA/"), ("LinkedIn","https://www.linkedin.com/company/aocusa"), ("Instagram","https://www.instagram.com/aocusa626/") })
-                    {
-                        <a href="@s.Item2" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">@s.Item1</a>
-                    }
-                </div> *@
-            </div>
+<section class="py-5"><div class="container"><div class="row g-5">
+  <div class="col-lg-7">
+    @if (TempData["Success"] != null){ <div class="alert alert-success">&#10003; @TempData["Success"]</div> }
+    @if (TempData["Error"] != null){ <div class="alert alert-danger">@TempData["Error"]</div> }
+    <div class="card soft"><div class="card-body p-4">
+      <h4 class="mb-4">Send us a message</h4>
+      <form method="post" asp-action="Submit" asp-controller="Contact">
+        @Html.AntiForgeryToken()
+        <div style="display:none !important;" aria-hidden="true">
+          <input type="text" name="Website" tabindex="-1" autocomplete="off" />
         </div>
-    </div>
-</section>
-
+        <input type="hidden" name="FormLoadTime" value="@DateTimeOffset.UtcNow.ToUnixTimeSeconds()" />
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Full name <span class="text-danger">*</span></label>
+          <input asp-for="FullName" class="form-control" placeholder="Jane Smith" />
+          <span asp-validation-for="FullName" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email address <span class="text-danger">*</span></label>
+          <input asp-for="Email" type="email" class="form-control" placeholder="jane@company.com" />
+          <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Phone <span class="text-muted fw-normal">(optional)</span></label>
+          <input asp-for="Phone" type="tel" class="form-control" placeholder="(626) 369-8600" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Company <span class="text-muted fw-normal">(optional)</span></label>
+          <input asp-for="Company" class="form-control" placeholder="Acme Corp" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Subject</label>
+          <select asp-for="Subject" class="form-select">
+            <option value="">Select a subject...</option>
+            <option>General inquiry</option>
+            <option>Custom software</option>
+            <option>QuickBooks consulting</option>
+            <option>Managed IT services</option>
+            <option>Cloud / AWS</option>
+            <option>Order Process Lite demo</option>
+            <option>Inventory Barcode demo</option>
+            <option>VoIP setup</option>
+            <option>Website design</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Message <span class="text-danger">*</span></label>
+          <textarea asp-for="Message" class="form-control" rows="6" placeholder="Tell us about your project or question..."></textarea>
+          <span asp-validation-for="Message" class="text-danger small"></span>
+        </div>
+        <button type="submit" class="btn btn-primary px-4">Send message</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card soft"><div class="card-body p-4">
+      <h5 class="fw-bold mb-3">Alpha &amp; Omega Computer</h5>
+      <p class="text-muted small mb-2">Serving Greater Los Angeles since 1987.</p>
+      <p class="small mb-1"><strong>Address:</strong><br />1470 Valley Vista Drive, STE 102<br />Diamond Bar, CA 91765</p>
+      <p class="small mb-1"><strong>Phone:</strong> (626) 369-8600</p>
+      <p class="small mb-3"><strong>Hours:</strong> Monday&ndash;Friday, 9 AM &ndash; 6 PM PT</p>
+      <hr />
+      <p class="small text-muted mb-0">Prefer a quick call? Book a free consult and we&rsquo;ll reach out &mdash; no commitment, no sales script.</p>
+    </div></div>
+  </div>
+</div></div></section>

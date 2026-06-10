@@ -1,8 +1,5 @@
 @model decimal?
 
-@(Html.Kendo().CurrencyTextBoxFor(m => m)
-      .HtmlAttributes(new { style = "width:100%", title = Html.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName("")})
-      .Min(0)
-)
+@Html.TextBox("", Model, "{0:0.00}", new { @class = "form-control", type = "number", min = "0", step = "0.01", title = Html.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName("") })
 
 
