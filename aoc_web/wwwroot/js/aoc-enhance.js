@@ -15,6 +15,7 @@
     var linkDist=parseFloat(host.getAttribute('data-particle-link'))||130;
     var density=parseFloat(host.getAttribute('data-particle-density'))||0.00009;
     var mouse={x:null,y:null};
+    var touchClearTimer=null;
     function build(){var r=host.getBoundingClientRect();w=r.width;h=r.height;if(!w||!h){parts=[];return;}
       canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
       var t=Math.max(16,Math.min(110,Math.round(w*h*density)));parts=[];
@@ -37,9 +38,27 @@
     function loop(){draw(true);raf=requestAnimationFrame(loop);}
     function start(){if(!raf&&visible&&!REDUCE&&parts.length)raf=requestAnimationFrame(loop);}
     function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}}
-    if(HOVER&&!REDUCE){
-      host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;host.style.setProperty('--mx',mouse.x+'px');host.style.setProperty('--my',mouse.y+'px');host.classList.add('cursor-on');});
-      host.addEventListener('pointerleave',function(){mouse.x=mouse.y=null;host.classList.remove('cursor-on');});
+    function clearPointer(){mouse.x=mouse.y=null;host.classList.remove('cursor-on');}
+    function setPointer(clientX,clientY,sticky){
+      var r=host.getBoundingClientRect();
+      mouse.x=clientX-r.left;mouse.y=clientY-r.top;
+      host.style.setProperty('--mx',mouse.x+'px');host.style.setProperty('--my',mouse.y+'px');
+      host.classList.add('cursor-on');
+      clearTimeout(touchClearTimer);
+      if(!sticky){touchClearTimer=setTimeout(clearPointer,700);}
+    }
+    if(!REDUCE){
+      host.addEventListener('pointermove',function(e){
+        var isTouchLike=(e.pointerType==='touch'||e.pointerType==='pen');
+        if(HOVER&&!isTouchLike){setPointer(e.clientX,e.clientY,true);}
+        else if(isTouchLike){setPointer(e.clientX,e.clientY,false);}
+      });
+      host.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'||e.pointerType==='pen'){setPointer(e.clientX,e.clientY,false);}});
+      host.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];if(t){setPointer(t.clientX,t.clientY,false);}}, {passive:true});
+      host.addEventListener('touchmove',function(e){var t=e.touches&&e.touches[0];if(t){setPointer(t.clientX,t.clientY,false);}}, {passive:true});
+      if(HOVER)host.addEventListener('pointerleave',clearPointer);
+      host.addEventListener('touchend',function(){clearTimeout(touchClearTimer);touchClearTimer=setTimeout(clearPointer,220);});
+      host.addEventListener('touchcancel',clearPointer);
     }
     build();if(REDUCE)draw(false);else start();
     if('ResizeObserver'in window)new ResizeObserver(function(){build();if(REDUCE)draw(false);else{stop();start();}}).observe(host);

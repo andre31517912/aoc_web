@@ -142,6 +142,11 @@
   .drop-item{display:block;padding:.5rem .75rem;border-radius:8px;color:#1F2937;text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap;cursor:pointer;}
   .drop-item:hover{background:var(--aoc-blue-light);color:var(--aoc-blue);}
   .prod-side{position:sticky;top:88px;z-index:1;align-self:flex-start;}
+  .aoc-mobile-nav{display:none;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(15,23,42,.08);position:relative;z-index:1015;}
+  .aoc-mobile-nav-inner{display:flex;align-items:center;gap:.5rem;overflow-x:auto;white-space:nowrap;padding:.45rem 0;scrollbar-width:none;}
+  .aoc-mobile-nav-inner::-webkit-scrollbar{display:none;}
+  .aoc-mobile-link{display:inline-flex;align-items:center;justify-content:center;padding:.42rem .75rem;border:1px solid #dbe3f2;border-radius:999px;background:#fff;color:#1f2937;text-decoration:none;font-family:var(--aoc-font-display);font-weight:700;font-size:.8rem;}
+  .aoc-mobile-link.active{border-color:var(--aoc-blue);color:var(--aoc-blue);background:var(--aoc-blue-light);}
   /* ===== Checkpoint 3: cursor reactivity ===== */
   .aoc-particles-host::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(125,168,255,.16),transparent 60%);}
   .aoc-particles-host.cursor-on::after{opacity:1;}
@@ -154,6 +159,13 @@
   }
 /* mobile collapsed nav: show dropdown items inline */
 @media (max-width:991.98px){
+  .aoc-navbar{padding:.32rem 0;}
+  .aoc-navbar .container{padding-top:.1rem;padding-bottom:.1rem;}
+  .aoc-navbar .navbar-brand{gap:.5rem!important;}
+  .aoc-logo-img{height:30px;}
+  .aoc-brand-name{font-size:1rem;}
+  .aoc-navbar .navbar-toggler,.aoc-navbar .navbar-collapse{display:none!important;}
+  .aoc-mobile-nav{display:block;}
   .has-drop .drop-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;padding:.1rem 0 .4rem 1rem;min-width:0;}
   .has-drop .drop-menu::before{display:none;}
   .drop-caret{display:none;}
