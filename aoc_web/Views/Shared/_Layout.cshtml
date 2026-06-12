@@ -36,7 +36,7 @@
                 <li class="nav-item"><a class="nav-link @A("home")" asp-controller="Home" asp-action="Index"><span data-i18n="nav.home">Home</span></a></li>
                 <li class="nav-item"><a class="nav-link @A("about")" asp-controller="About" asp-action="Index"><span data-i18n="nav.about">About</span></a></li>
                 <li class="nav-item has-drop">
-                    <a class="nav-link @A("solutions")" asp-controller="Solutions" asp-action="Index">Solutions <span class="drop-caret">&#9662;</span></a>
+                    <a class="nav-link @A("solutions")" asp-controller="Solutions" asp-action="Index"><span data-i18n="nav.solutions">Solutions</span> <span class="drop-caret">&#9662;</span></a>
                     <div class="drop-menu">
                         <a class="drop-item" asp-controller="Solutions" asp-action="Index">All Solutions</a>
                         <a class="drop-item" asp-controller="Solutions" asp-action="Detail" asp-route-slug="order-process-lite">Order Process Lite</a>
@@ -44,7 +44,7 @@
                     </div>
                 </li>
                 <li class="nav-item has-drop">
-                    <a class="nav-link @A("services")" asp-controller="Services" asp-action="Index">Services <span class="drop-caret">&#9662;</span></a>
+                    <a class="nav-link @A("services")" asp-controller="Services" asp-action="Index"><span data-i18n="nav.services">Services</span> <span class="drop-caret">&#9662;</span></a>
                     <div class="drop-menu">
                         <a class="drop-item" asp-controller="Services" asp-action="Index">All Services</a>
                         <a class="drop-item" asp-controller="Services" asp-action="Detail" asp-route-slug="custom-software-development">Custom Software</a>
@@ -55,12 +55,22 @@
                 </li>
                 <li class="nav-item"><a class="nav-link @A("insights")" asp-controller="Insights" asp-action="Index"><span data-i18n="nav.insights">Insights</span></a></li>
                 <li class="nav-item"><a class="nav-link @A("contact")" asp-controller="Contact" asp-action="Index"><span data-i18n="nav.contact">Contact</span></a></li>
-                <li class="nav-item"><button class="btn btn-sm btn-outline-secondary" id="langToggle" type="button" style="border-radius:999px;font-weight:700;font-size:.8rem;padding:.35rem .7rem;" title="Switch language">中文</button></li>
                 <li class="nav-item ms-lg-2"><a class="btn btn-primary btn-sm" asp-controller="Contact" asp-action="Index"><span data-i18n="nav.consult">Free Consult</span></a></li>
             </ul>
         </div>
     </div>
 </nav>
+<div class="aoc-mobile-nav d-lg-none" aria-label="Mobile navigation">
+    <div class="container">
+        <div class="aoc-mobile-nav-inner">
+            <a class="aoc-mobile-link @A("home")" asp-controller="Home" asp-action="Index"><span data-i18n="nav.home">Home</span></a>
+            <a class="aoc-mobile-link @A("services")" asp-controller="Services" asp-action="Index"><span data-i18n="nav.services">Services</span></a>
+            <a class="aoc-mobile-link @A("solutions")" asp-controller="Solutions" asp-action="Index"><span data-i18n="nav.solutions">Solutions</span></a>
+            <a class="aoc-mobile-link @A("insights")" asp-controller="Insights" asp-action="Index"><span data-i18n="nav.insights">Insights</span></a>
+            <a class="aoc-mobile-link @A("contact")" asp-controller="Contact" asp-action="Index"><span data-i18n="nav.contact">Contact</span></a>
+        </div>
+    </div>
+</div>
 
 <main>
     @RenderBody()
@@ -84,7 +94,7 @@
                 </ul>
             </div>
             <div class="col-6 col-lg-3">
-                <h6 class="fw-semibold mb-3" style="color:#fff;">Services</h6>
+                <h6 class="fw-semibold mb-3" style="color:#fff;"><span data-i18n="ft.services">Services</span></h6>
                 <ul class="list-unstyled small">
                     <li class="mb-1"><a asp-controller="Services" asp-action="Detail" asp-route-slug="custom-software-development">Custom Software</a></li>
                     <li class="mb-1"><a asp-controller="Services" asp-action="Detail" asp-route-slug="quickbooks-consulting">QuickBooks</a></li>
@@ -93,7 +103,7 @@
                 </ul>
             </div>
             <div class="col-6 col-lg-3">
-                <h6 class="fw-semibold mb-3" style="color:#fff;">Solutions</h6>
+                <h6 class="fw-semibold mb-3" style="color:#fff;"><span data-i18n="ft.solutions">Solutions</span></h6>
                 <ul class="list-unstyled small">
                     <li class="mb-1"><a asp-controller="Solutions" asp-action="Detail" asp-route-slug="order-process-lite">Order Process Lite</a></li>
                     <li class="mb-1"><a asp-controller="Solutions" asp-action="Detail" asp-route-slug="inventory-barcode-solution">Inventory Barcode</a></li>
