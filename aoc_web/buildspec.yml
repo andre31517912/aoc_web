@@ -1,0 +1,19 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      dotnet: 10.x
+  build:
+    commands:
+      - cd aoc_web
+      - dotnet publish -c Release -o ../publish
+  post_build:
+    commands:
+      - cp ../appspec.yml ../publish/appspec.yml
+      - cp -r ../scripts ../publish/scripts
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: publish
