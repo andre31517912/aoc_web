@@ -1,4 +1,38 @@
-@{ var years = DateTime.Now.Year - 1987; }
+@{ var years = DateTime.Now.Year - 1987;
+   ViewData["Title"] = "About Us";
+   ViewData["Description"] = $"Learn about Alpha & Omega Computer — over {years} years of custom software development, IT consulting, and technology services for businesses across Greater Los Angeles.";
+}
+
+@section Head {
+    <meta name="keywords" content="about Alpha Omega Computer, AOC IT company, IT services Los Angeles, Diamond Bar technology company, custom software firm, QuickBooks consultant California" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "AboutPage",
+        "name": "About Alpha & Omega Computer",
+        "description": "Over @years years of custom software development, IT consulting, and technology services for businesses across Greater Los Angeles.",
+        "mainEntity": {
+            "@@type": "Organization",
+            "name": "Alpha & Omega Computer",
+            "foundingDate": "1987",
+            "url": "https://aocit.com",
+            "numberOfEmployees": { "@@type": "QuantitativeValue", "value": "10+" },
+            "areaServed": "Greater Los Angeles"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
+            { "@@type": "ListItem", "position": 2, "name": "About" }
+        ]
+    }
+    </script>
+}
+
 <section class="aoc-phero aoc-particles-host"><div class="container">
   <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; About</p>
   <p class="aoc-eyebrow aoc-eyebrow--light">Since 1987</p>

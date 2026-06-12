@@ -31,6 +31,17 @@
         "mainEntityOfPage": { "@@type": "WebPage", "@@id": "https://aocit.com/Insights/Article/@Model.Slug" }
     }
     </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
+            { "@@type": "ListItem", "position": 2, "name": "Insights", "item": "https://aocit.com/Insights" },
+            { "@@type": "ListItem", "position": 3, "name": "@Html.Raw(Model.Title?.Replace("\"","\\\"") ?? "")" }
+        ]
+    }
+    </script>
 }
 
 <section class="aoc-article-hero py-5 border-bottom">

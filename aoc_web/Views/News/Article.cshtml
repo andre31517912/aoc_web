@@ -1,5 +1,41 @@
 @model aoc_web.Models.NewsArticle
-@{ var recent = ViewBag.Recent as List<aoc_web.Models.NewsArticle> ?? new(); }
+@{ var recent = ViewBag.Recent as List<aoc_web.Models.NewsArticle> ?? new();
+   ViewData["Title"] = Model.Title;
+   ViewData["Description"] = Model.Summary;
+   ViewData["og:type"] = "article";
+   var newsPubDate = Model.PublishedAt?.ToString("yyyy-MM-dd") ?? "";
+}
+
+@section Head {
+    <meta property="article:published_time" content="@newsPubDate" />
+    <meta property="article:author" content="Alpha & Omega Computer" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "NewsArticle",
+        "headline": "@Html.Raw(Model.Title?.Replace("\"","\\\"") ?? "")",
+        "description": "@Html.Raw(Model.Summary?.Replace("\"","\\\"") ?? "")",
+        "datePublished": "@newsPubDate",
+        "author": { "@@type": "Organization", "name": "Alpha & Omega Computer", "url": "https://aocit.com" },
+        "publisher": { "@@type": "Organization", "name": "Alpha & Omega Computer", "url": "https://aocit.com",
+            "logo": { "@@type": "ImageObject", "url": "https://aocit.com/images/AOC_Logo.png" }
+        },
+        "mainEntityOfPage": { "@@type": "WebPage", "@@id": "https://aocit.com/News/Article/@Model.Slug" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
+            { "@@type": "ListItem", "position": 2, "name": "Newsroom", "item": "https://aocit.com/News" },
+            { "@@type": "ListItem", "position": 3, "name": "@Html.Raw(Model.Title?.Replace("\"","\\\"") ?? "")" }
+        ]
+    }
+    </script>
+}
+
 <section class="aoc-page-hero py-5 bg-light border-bottom">
     <div class="container">
         <p class="aoc-eyebrow"><a asp-controller="News" asp-action="Index">Newsroom</a></p>

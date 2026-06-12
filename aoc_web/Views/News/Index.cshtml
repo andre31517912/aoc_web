@@ -1,5 +1,11 @@
 @model List<aoc_web.Models.NewsArticle>
-@{ ViewData["Title"] = "Newsroom"; }
+@{ ViewData["Title"] = "Newsroom";
+   ViewData["Description"] = "Read the latest news, press releases, and updates from Alpha & Omega Computer — custom software development and IT services in Greater Los Angeles.";
+}
+
+@section Head {
+    <meta name="keywords" content="AOC news, Alpha Omega Computer updates, IT industry news, custom software announcements, technology press releases" />
+}
 <section class="aoc-page-hero py-5 bg-light border-bottom">
     <div class="container"><p class="aoc-eyebrow">AOC Newsroom</p><h1 class="fw-bold">Articles &amp; Press Releases</h1></div>
 </section>

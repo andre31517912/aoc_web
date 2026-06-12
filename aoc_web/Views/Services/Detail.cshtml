@@ -1,5 +1,41 @@
 @model aoc_web.Models.Service
-@{ var related = ViewBag.Related as List<aoc_web.Models.Service> ?? new(); }
+@{ var related = ViewBag.Related as List<aoc_web.Models.Service> ?? new();
+   ViewData["Title"] = Model.Title;
+   ViewData["Description"] = Model.Excerpt;
+}
+
+@section Head {
+    <meta name="keywords" content="@Model.Title, @Model.Category, IT services Los Angeles, Alpha Omega Computer, AOC" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Service",
+        "name": "@Html.Raw(Model.Title.Replace("\"","\\\""))",
+        "description": "@Html.Raw(Model.Excerpt.Replace("\"","\\\""))",
+        "url": "https://aocit.com/Services/Detail/@Model.Slug",
+        "provider": {
+            "@@type": "LocalBusiness",
+            "name": "Alpha & Omega Computer",
+            "url": "https://aocit.com",
+            "telephone": "(626) 369-8600"
+        },
+        "areaServed": { "@@type": "Place", "name": "Greater Los Angeles" },
+        "category": "@Model.Category"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
+            { "@@type": "ListItem", "position": 2, "name": "Services", "item": "https://aocit.com/Services" },
+            { "@@type": "ListItem", "position": 3, "name": "@Html.Raw(Model.Title.Replace("\"","\\\""))" }
+        ]
+    }
+    </script>
+}
+
 <section class="aoc-page-hero py-5 bg-light border-bottom">
     <div class="container">
         <p class="aoc-eyebrow"><a asp-controller="Services" asp-action="Index">Services</a> &rsaquo; @Model.Category</p>

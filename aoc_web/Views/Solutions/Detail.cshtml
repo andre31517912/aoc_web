@@ -1,5 +1,47 @@
 @model aoc_web.Models.Solution
-@{ var others = ViewBag.OtherSolutions as List<aoc_web.Models.Solution> ?? new(); }
+@{ var others = ViewBag.OtherSolutions as List<aoc_web.Models.Solution> ?? new();
+   ViewData["Title"] = Model.Title;
+   ViewData["Description"] = Model.Excerpt;
+}
+
+@section Head {
+    <meta name="keywords" content="@Model.Title, @Model.Badge, business software, warehouse automation, inventory management, AOC solutions" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "SoftwareApplication",
+        "name": "@Html.Raw(Model.Title.Replace("\"","\\\""))",
+        "description": "@Html.Raw(Model.Excerpt.Replace("\"","\\\""))",
+        "url": "https://aocit.com/Solutions/Detail/@Model.Slug",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows",
+        "offers": {
+            "@@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Contact us for pricing"
+        },
+        "author": {
+            "@@type": "Organization",
+            "name": "Alpha & Omega Computer",
+            "url": "https://aocit.com"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
+            { "@@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://aocit.com/Solutions" },
+            { "@@type": "ListItem", "position": 3, "name": "@Html.Raw(Model.Title.Replace("\"","\\\""))" }
+        ]
+    }
+    </script>
+}
+
 <section class="aoc-page-hero py-5 bg-light border-bottom">
     <div class="container">
         <p class="aoc-eyebrow"><a asp-controller="Solutions" asp-action="Index">Solutions</a></p>

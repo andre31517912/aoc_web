@@ -132,4 +132,53 @@ app.MapControllerRoute("news",     "News/Article/{slug}",     new { controller =
 app.MapControllerRoute("insights", "Insights/Article/{slug}", new { controller = "Insights",  action = "Article" });
 app.MapControllerRoute("default",  "{controller=Home}/{action=Index}/{id?}");
 
+app.MapGet("/sitemap.xml", async (aoc_web.Data.AocDbContext db, HttpContext ctx) =>
+{
+    var baseUrl = "https://aocit.com";
+    var now = DateTime.UtcNow.ToString("yyyy-MM-dd");
+
+    var urls = new List<(string loc, string priority, string changefreq)>
+    {
+        ("/", "1.0", "weekly"),
+        ("/About", "0.7", "monthly"),
+        ("/Services", "0.9", "weekly"),
+        ("/Solutions", "0.9", "weekly"),
+        ("/Insights", "0.8", "weekly"),
+        ("/News", "0.7", "weekly"),
+        ("/Contact", "0.6", "monthly")
+    };
+
+    var services = await db.Services.Where(s => s.IsActive).Select(s => s.Slug).ToListAsync();
+    foreach (var slug in services)
+        urls.Add(($"/Services/Detail/{slug}", "0.8", "monthly"));
+
+    var solutions = await db.Solutions.Where(s => s.IsActive).Select(s => s.Slug).ToListAsync();
+    foreach (var slug in solutions)
+        urls.Add(($"/Solutions/Detail/{slug}", "0.8", "monthly"));
+
+    var articles = await db.NewsArticles.Where(a => a.IsPublished).Select(a => a.Slug).ToListAsync();
+    foreach (var slug in articles)
+    {
+        urls.Add(($"/Insights/Article/{slug}", "0.7", "monthly"));
+        urls.Add(($"/News/Article/{slug}", "0.6", "monthly"));
+    }
+
+    var sb = new System.Text.StringBuilder();
+    sb.AppendLine("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+    sb.AppendLine("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">");
+    foreach (var (loc, priority, changefreq) in urls)
+    {
+        sb.AppendLine("  <url>");
+        sb.AppendLine($"    <loc>{baseUrl}{loc}</loc>");
+        sb.AppendLine($"    <lastmod>{now}</lastmod>");
+        sb.AppendLine($"    <changefreq>{changefreq}</changefreq>");
+        sb.AppendLine($"    <priority>{priority}</priority>");
+        sb.AppendLine("  </url>");
+    }
+    sb.AppendLine("</urlset>");
+
+    ctx.Response.ContentType = "application/xml; charset=utf-8";
+    await ctx.Response.WriteAsync(sb.ToString());
+});
+
 app.Run();

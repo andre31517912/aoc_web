@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /Admin/
+Disallow: /admin/
+
+Sitemap: https://aocit.com/sitemap.xml

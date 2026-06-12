@@ -1,4 +1,37 @@
 @model List<aoc_web.Models.Solution>
+@{
+    ViewData["Title"] = "Solutions";
+    ViewData["Description"] = "Explore AOC's proprietary software solutions — Order Process Lite, Inventory Barcode Solution, and custom-built systems for distribution, warehouse, and inventory management.";
+}
+
+@section Head {
+    <meta name="keywords" content="order management software, inventory barcode system, warehouse automation, QuickBooks add-on, distribution software, proprietary business software, AOC solutions" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "ItemList",
+        "name": "AOC Software Solutions",
+        "description": "Proprietary software solutions built by Alpha & Omega Computer",
+        "itemListElement": [
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <text>{ "@@type": "ListItem", "position": @(i + 1), "url": "https://aocit.com/Solutions/Detail/@Model[i].Slug", "name": "@Model[i].Title" }@(i < Model.Count - 1 ? "," : "")</text>
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
+            { "@@type": "ListItem", "position": 2, "name": "Solutions" }
+        ]
+    }
+    </script>
+}
+
 <section class="aoc-phero aoc-particles-host"><div class="container">
   <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; Solutions</p>
   <p class="aoc-eyebrow aoc-eyebrow--light">AOC Products</p>

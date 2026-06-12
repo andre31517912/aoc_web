@@ -11,6 +11,16 @@
     <meta name="description" content="@(ViewData["Description"] != null ? ViewData["Description"].ToString() : "Alpha & Omega Computer provides custom software development, QuickBooks consulting, managed IT services, and AWS cloud solutions for businesses in Greater Los Angeles since 1987.")" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://aocit.com@(Context.Request.Path)" />
+    <meta property="og:site_name" content="Alpha & Omega Computer" />
+    <meta property="og:title" content="@(ViewData["Title"] != null ? $"{ViewData["Title"]} - AOC IT" : "AOC IT | Alpha & Omega Computer")" />
+    <meta property="og:description" content="@(ViewData["Description"] != null ? ViewData["Description"].ToString() : "Alpha & Omega Computer provides custom software development, QuickBooks consulting, managed IT services, and AWS cloud solutions for businesses in Greater Los Angeles since 1987.")" />
+    <meta property="og:url" content="https://aocit.com@(Context.Request.Path)" />
+    <meta property="og:type" content="@(ViewData["og:type"] ?? "website")" />
+    <meta property="og:image" content="@(ViewData["og:image"] ?? "https://aocit.com/images/AOC_Logo.png")" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@(ViewData["Title"] != null ? $"{ViewData["Title"]} - AOC IT" : "AOC IT | Alpha & Omega Computer")" />
+    <meta name="twitter:description" content="@(ViewData["Description"] != null ? ViewData["Description"].ToString() : "Alpha & Omega Computer provides custom software development, QuickBooks consulting, managed IT services, and AWS cloud solutions for businesses in Greater Los Angeles since 1987.")" />
+    <meta name="twitter:image" content="@(ViewData["og:image"] ?? "https://aocit.com/images/AOC_Logo.png")" />
     <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

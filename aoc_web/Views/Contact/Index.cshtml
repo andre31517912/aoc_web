@@ -1,5 +1,49 @@
 @model aoc_web.Models.ContactSubmission
-@{ ViewData["Title"] = "Contact Us"; }
+@{ ViewData["Title"] = "Contact Us";
+   ViewData["Description"] = "Contact Alpha & Omega Computer for custom software development, QuickBooks consulting, managed IT services, and AWS cloud solutions. Located in Diamond Bar, CA — serving Greater Los Angeles since 1987.";
+}
+
+@section Head {
+    <meta name="keywords" content="contact AOC, IT consulting Diamond Bar, free technology consultation, QuickBooks help Los Angeles, custom software quote, managed IT services quote" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "ContactPage",
+        "name": "Contact Alpha & Omega Computer",
+        "description": "Get in touch with Alpha & Omega Computer for a free technology consultation.",
+        "mainEntity": {
+            "@@type": "LocalBusiness",
+            "name": "Alpha & Omega Computer",
+            "telephone": "(626) 369-8600",
+            "address": {
+                "@@type": "PostalAddress",
+                "streetAddress": "1470 Valley Vista Drive, STE 102",
+                "addressLocality": "Diamond Bar",
+                "addressRegion": "CA",
+                "postalCode": "91765",
+                "addressCountry": "US"
+            },
+            "openingHoursSpecification": {
+                "@@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+                "opens": "09:00",
+                "closes": "18:00"
+            }
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
+            { "@@type": "ListItem", "position": 2, "name": "Contact" }
+        ]
+    }
+    </script>
+}
+
 <section class="aoc-phero aoc-particles-host"><div class="container">
   <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; Contact</p>
   <p class="aoc-eyebrow aoc-eyebrow--light">Get in touch</p>
