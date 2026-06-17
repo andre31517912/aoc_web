@@ -61,7 +61,7 @@ namespace aoc_web.Controllers
             {
                 Id = 9004,
                 Slug = "digitizing-afarm-all-in-one-vendor-solution",
-                Title = "Digitizing a Food Distributor: How AOC's All-in-One Solution Helped AFARM Survive COVID and Scale Beyond",
+                Title = "Digitizing a Food Distributor: How AOC's All-in-One Solution-Order Process Lite Helped AFARM Survive COVID and Scale Beyond",
                 Summary = "How AOC built a complete digitalized vendor solution for AFARM — centralizing orders from every channel, automating imports and exports, and keeping the business running through the toughest economic disruption in a generation.",
                 Category = "Client Story",
                 Author = "Alpha & Omega Computer",
