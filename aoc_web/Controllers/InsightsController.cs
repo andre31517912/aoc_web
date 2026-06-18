@@ -67,7 +67,7 @@ namespace aoc_web.Controllers
                 Author = "Alpha & Omega Computer",
                 IsPublished = true,
                 PublishedAt = new DateTime(2026, 6, 15),
-                Body = @"<p>Since 2019, AOC has partnered with <strong>AFARM</strong>, a food distribution and import operation, to digitize every layer of their business — from the way orders come in, to how inventory is tracked, to the invoices that go out. What started as an operational modernization became a lifeline when COVID hit, and AFARM needed every advantage to survive.</p>
+                Body = @"<p>In late 2020, after COVID-19 disrupted traditional operations and exposed major roadblocks across the food distribution industry, <strong>AFARM</strong> partnered with AOC to modernize the way their business operated. What began as an urgent need to move beyond manual workflows became a full digital transformation — from the way orders come in, to how inventory is tracked, to the invoices that go out.</p>
 
 <p class=""aoc-eyebrow mt-4"">The Challenge</p>
 <h2 class=""fw-bold h3"">Orders from everywhere, accuracy nowhere guaranteed</h2>
@@ -118,21 +118,21 @@ namespace aoc_web.Controllers
 <p class=""aoc-eyebrow mt-4"">The COVID Test</p>
 <h2 class=""fw-bold h3"">When the economic bubble hit, the system held</h2>
 <p>When COVID disrupted global supply chains in 2020, food distributors faced unprecedented pressure. Import timelines stretched. Customer demand became unpredictable. Margins tightened. Businesses that relied on manual processes and paper trails struggled to adapt fast enough.</p>
-<p>AFARM had OPL. Every order was already digital. Every import quantity was already calculated precisely. Every customer interaction was already tracked. The system that AOC built didn't just keep AFARM running during the pandemic — it gave them the operational clarity to make faster, more confident decisions when the stakes were highest.</p>
+<p>AFARM turned to AOC during this period to build the operational foundation they needed to adapt. With OPL, orders could be centralized, import quantities could be calculated more accurately, customer activity could be tracked, and day-to-day decisions could be made with better visibility. The system did more than help AFARM survive the disruption — it helped them modernize, stabilize, and continue growing in a changing market.</p>
 
 <div class=""roadmap my-4"">
-  <p class=""aoc-eyebrow mb-1"">Built before the crisis, proven during it</p>
-  <p class=""mb-0 small"" style=""color:var(--aoc-slate);"">AOC began digitizing AFARM's operation in 2019 — before anyone anticipated what 2020 would bring. When COVID hit, AFARM didn't need an emergency overhaul. They already had a centralized, automated system managing every order, every import calculation, and every invoice. The businesses that survived the disruption weren't the ones that scrambled to digitize — they were the ones that already had.</p>
+  <p class=""aoc-eyebrow mb-1"">Built in response to the crisis, designed for long-term growth</p>
+  <p class=""mb-0 small"" style=""color:var(--aoc-slate);"">AOC began working with AFARM in late 2020, after COVID had already created serious pressure on traditional food distribution operations. Rather than treating digitization as a temporary fix, AOC helped AFARM build a centralized, automated system for managing orders, import calculations, inventory visibility, and invoices. That foundation helped AFARM not only continue operating through uncertainty, but also adopt modern technology as a long-term advantage.</p>
 </div>
 
 <p class=""aoc-eyebrow mt-4"">The Difference</p>
 <h2 class=""fw-bold h3"">From scattered channels to a single system of record</h2>
 
 <div class=""row g-3 text-center my-3"">
-  <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">2019</div><div class=""small text-muted"">Partnership began — full digitization underway</div></div></div>
+  <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">Late 2020</div><div class=""small text-muted"">Partnership began — digitization accelerated after COVID disruption</div></div></div>
   <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">100%</div><div class=""small text-muted"">Of order channels consolidated into OPL</div></div></div>
   <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">Zero</div><div class=""small text-muted"">Revenue lost to import/export miscalculation</div></div></div>
-  <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">COVID</div><div class=""small text-muted"">Survived and continued operating through the pandemic</div></div></div>
+  <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">COVID</div><div class=""small text-muted"">Adapted, modernized, and continued growing through disruption</div></div></div>
 </div>
 
 <p>The AFARM partnership demonstrates what AOC's all-in-one digitalized vendor solution looks like in practice: not a single tool, but a complete ecosystem — order intake, OCR automation, unit conversion, import/export management, inventory sync, accounting, and customer-facing portals — all built around one business and engineered to keep it running no matter what the market throws at it.</p>
