@@ -1,4 +1,4 @@
-using aoc_web.Data;
+﻿using aoc_web.Data;
 using aoc_web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -57,87 +57,6 @@ namespace aoc_web.Controllers
 <p data-i18n=""ins.bc.p3""><strong>Integration with accounting platforms</strong> helps keep inventory and order status synchronized, reducing re-entry errors and reporting delays.</p>
 <p data-i18n=""ins.bc.p4""><strong>Bottom line:</strong> faster throughput, fewer mistakes, and a workflow that scales as order volume grows.</p>"
             },
-            new NewsArticle
-            {
-                Id = 9004,
-                Slug = "digitizing-afarm-all-in-one-vendor-solution",
-                Title = "Digitizing a Food Distributor: How AOC's All-in-One Solution-Order Process Lite Helped AFARM Survive COVID and Scale Beyond",
-                Summary = "How AOC built a complete digitalized vendor solution for AFARM — centralizing orders from every channel, automating imports and exports, and keeping the business running through the toughest economic disruption in a generation.",
-                Category = "Client Story",
-                Author = "Alpha & Omega Computer",
-                IsPublished = true,
-                PublishedAt = new DateTime(2026, 6, 15),
-                Body = @"<p>In late 2020, after COVID-19 disrupted traditional operations and exposed major roadblocks across the food distribution industry, <strong>AFARM</strong> partnered with AOC to modernize the way their business operated. What began as an urgent need to move beyond manual workflows became a full digital transformation — from the way orders come in, to how inventory is tracked, to the invoices that go out.</p>
-
-<p class=""aoc-eyebrow mt-4"">The Challenge</p>
-<h2 class=""fw-bold h3"">Orders from everywhere, accuracy nowhere guaranteed</h2>
-<p>Before AOC stepped in, AFARM was juggling orders from multiple disconnected channels. Some came through <strong>email</strong>. Some arrived as <strong>handwritten notes</strong>. Others came in through phone calls or different messaging platforms. Each order had to be manually transcribed, converted into the right units, and matched against inventory — a process that was slow, error-prone, and impossible to scale.</p>
-<p>For a food importer, the margin for error is razor-thin. Order the wrong quantity from vendors and you either eat the cost of excess inventory or lose revenue from unfulfilled customer demand. Every miscounted case, every transposed number on a handwritten order, carried real financial consequences.</p>
-
-<blockquote class=""art-summary fst-italic my-4"">AFARM needed a system that could take orders from any source — email, handwritten, portal — and convert them into precise, consolidated quantities with zero ambiguity.</blockquote>
-
-<p class=""aoc-eyebrow mt-4"">What We Built</p>
-<h2 class=""fw-bold h3"">Order Process Lite (OPL): an all-in-one digitalized vendor solution</h2>
-<p>AOC designed and built <strong>Order Process Lite (OPL)</strong> as a centralized platform that manages AFARM's in-house operation — not just order entry, but the full cycle from customer order to procurement calculation to invoice generation. OPL became the single source of truth for everything the business does.</p>
-
-<div class=""row g-3 my-3"">
-  <div class=""col-sm-6""><div class=""outcome""><div class=""mb-2"" style=""font-size:1.5rem;"">&#128229;</div><h3 class=""h6 fw-bold"">Centralized Order Intake</h3><p class=""small text-muted mb-0"">Orders from email, handwritten documents, the customer portal, and other platforms all flow into one system. No more juggling spreadsheets, email threads, and paper stacks.</p></div></div>
-  <div class=""col-sm-6""><div class=""outcome""><div class=""mb-2"" style=""font-size:1.5rem;"">&#128270;</div><h3 class=""h6 fw-bold"">Optical Character Recognition (OCR)</h3><p class=""small text-muted mb-0"">Handwritten and printed orders are digitized automatically using OCR. Customers fill out a standard order template, and OPL reads it directly into the system.</p></div></div>
-  <div class=""col-sm-6""><div class=""outcome""><div class=""mb-2"" style=""font-size:1.5rem;"">&#128260;</div><h3 class=""h6 fw-bold"">Unit Conversion &amp; Purchase Consolidation</h3><p class=""small text-muted mb-0"">OPL converts customer order units into consolidated, organized quantities for the purchasing department — ensuring the exact right amount is imported and exported. No over-ordering, no shortfalls, no revenue lost.</p></div></div>
-  <div class=""col-sm-6""><div class=""outcome""><div class=""mb-2"" style=""font-size:1.5rem;"">&#128203;</div><h3 class=""h6 fw-bold"">All-in-One Vendor Portal</h3><p class=""small text-muted mb-0"">Order number creation, inventory sync, import management, and invoice generation — all in one platform. Every step from receipt to shipment is tracked and visible.</p></div></div>
-  <div class=""col-sm-6""><div class=""outcome""><div class=""mb-2"" style=""font-size:1.5rem;"">&#128722;</div><h3 class=""h6 fw-bold"">Customer-Facing Order Portal</h3><p class=""small text-muted mb-0"">A dedicated selling portal where AFARM's customers submit orders directly, and every data associated with the order was stored via our customized solutions, increasing data visibility.</p></div></div>
-  <div class=""col-sm-6""><div class=""outcome""><div class=""mb-2"" style=""font-size:1.5rem;"">&#9993;&#65039;</div><h3 class=""h6 fw-bold"">Gmail &amp; Platform Automation</h3><p class=""small text-muted mb-0"">Automated ingestion of orders arriving through Gmail and other communication platforms — no manual copy-paste, no missed orders buried in an inbox.</p></div></div>
-</div>
-
-<div class=""d-flex flex-wrap gap-2 my-3"">
-  <span class=""chip""><span class=""dot""></span>OPL (Custom)</span>
-  <span class=""chip""><span class=""dot""></span>OCR — Azure &amp; Dot</span>
-  <span class=""chip""><span class=""dot""></span>AWS Infrastructure</span>
-  <span class=""chip""><span class=""dot""></span>Gmail Automation</span>
-  <span class=""chip""><span class=""dot""></span>Customer Portal</span>
-  <span class=""chip""><span class=""dot""></span>Vendor Portal</span>
-  <span class=""chip""><span class=""dot""></span>Inventory Sync</span>
-  <span class=""chip""><span class=""dot""></span>Import/Export Management</span>
-</div>
-
-<p class=""aoc-eyebrow mt-4"">Full Business Coverage</p>
-<h2 class=""fw-bold h3"">Not just orders — every aspect of the operation</h2>
-<p>OPL wasn't built to solve one problem. AOC supported <strong>every aspect</strong> of AFARM's business through a single integrated platform:</p>
-
-<div class=""row g-0 steps border my-3"">
-  <div class=""col-md-4 step p-4 border-end""><span class=""stepn"">01</span><h3 class=""h6 fw-bold mt-2"">Order Processing</h3><p class=""small text-muted mb-0"">Centralized intake from all channels — Email, handwritten, portal, phone — with OCR automation and unit conversion built in.</p></div>
-  <div class=""col-md-4 step p-4 border-end""><span class=""stepn"">02</span><h3 class=""h6 fw-bold mt-2"">Procurement Strategy</h3><p class=""small text-muted mb-0"">Precise import quantities calculated from consolidated customer orders. Export operations expedited with accurate, system-generated documentation.</p></div>
-  <div class=""col-md-4 step p-4""><span class=""stepn"">03</span><h3 class=""h6 fw-bold mt-2"">Accounting &amp; Invoicing</h3><p class=""small text-muted mb-0"">Integrated customized software solutions to consolidate data, inputted into quickbooks.</p></div>
-</div>
-<div class=""row g-0 steps border border-top-0 my-0"">
-  <div class=""col-md-4 step p-4 border-end""><span class=""stepn"">04</span><h3 class=""h6 fw-bold mt-2"">Inventory Sync</h3><p class=""small text-muted mb-0"">Real-time inventory visibility across all product lines, synchronized with incoming orders and outgoing shipments.</p></div>
-  <div class=""col-md-4 step p-4 border-end""><span class=""stepn"">05</span><h3 class=""h6 fw-bold mt-2"">Order Sync</h3><p class=""small text-muted mb-0"">Every order — regardless of how it was placed — lives in one system with one status, one history, and one source of truth.</p></div>
-  <div class=""col-md-4 step p-4""><span class=""stepn"">06</span><h3 class=""h6 fw-bold mt-2"">Customer Portals</h3><p class=""small text-muted mb-0"">Customized selling portals instantiated for customers to place orders.</p></div>
-</div>
-
-<p class=""aoc-eyebrow mt-4"">The COVID Test</p>
-<h2 class=""fw-bold h3"">When the economic bubble hit, the system held</h2>
-<p>When COVID disrupted global supply chains in 2020, food distributors faced unprecedented pressure. Import timelines stretched. Customer demand became unpredictable. Margins tightened. Businesses that relied on manual processes and paper trails struggled to adapt fast enough.</p>
-<p>AFARM turned to AOC during this period to build the operational foundation they needed to adapt. With OPL, orders could be centralized, import quantities could be calculated more accurately, customer activity could be tracked, and day-to-day decisions could be made with better visibility. The system did more than help AFARM survive the disruption — it helped them modernize, stabilize, and continue growing in a changing market.</p>
-
-<div class=""roadmap my-4"">
-  <p class=""aoc-eyebrow mb-1"">Built in response to the crisis, designed for long-term growth</p>
-  <p class=""mb-0 small"" style=""color:var(--aoc-slate);"">AOC began working with AFARM in late 2020, after COVID had already created serious pressure on traditional food distribution operations. Rather than treating digitization as a temporary fix, AOC helped AFARM build a centralized, automated system for managing orders, import calculations, inventory visibility, and invoices. That foundation helped AFARM not only continue operating through uncertainty, but also adopt modern technology as a long-term advantage.</p>
-</div>
-
-<p class=""aoc-eyebrow mt-4"">The Difference</p>
-<h2 class=""fw-bold h3"">From scattered channels to a single system of record</h2>
-
-<div class=""row g-3 text-center my-3"">
-  <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">Late 2020</div><div class=""small text-muted"">Partnership began — full digitization underway</div></div></div>
-  <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">100%</div><div class=""small text-muted"">Of order channels consolidated into OPL</div></div></div>
-  <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">Zero</div><div class=""small text-muted"">Revenue lost to procurement operations</div></div></div>
-  <div class=""col-md-3""><div class=""outcome""><div class=""fw-bold h5 mb-1"" style=""color:var(--aoc-blue)"">COVID</div><div class=""small text-muted"">Survived and continued operating through the pandemic</div></div></div>
-</div>
-
-<p>The AFARM partnership demonstrates what AOC's all-in-one digitalized vendor solution looks like in practice: not a single tool, but a complete ecosystem — order intake, OCR automation, unit conversion, procurement management, inventory sync, accounting, and customer-facing portals — all built around one business and engineered to keep it running no matter what the market throws at it.</p>
-<p>If your operation is still juggling orders across email, paper, and disconnected systems, <a asp-controller=""Contact"" asp-action=""Index"">talk to our team</a> — we'll show you what a centralized, digitized operation looks like for your business.</p>"
-            }
         };
 
         public async Task<IActionResult> Index()
