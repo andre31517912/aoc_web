@@ -15,6 +15,7 @@
   .aoc-navbar .nav-link.active::after{content:'';position:absolute;left:.8rem;right:.8rem;bottom:.15rem;height:2px;background:var(--aoc-blue);border-radius:2px;}
   .aoc-logo-mark{width:34px;height:34px;background:var(--aoc-blue);color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;}
   .aoc-brand-name{font-weight:700;color:#111827;font-size:1.1rem;}
+  .aoc-brand-since{font-size:.65rem;font-weight:700;letter-spacing:.06em;color:var(--aoc-blue);background:var(--aoc-blue-light);border-radius:999px;padding:.15rem .55rem;white-space:nowrap;}
   .aoc-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--aoc-blue);margin-bottom:.5rem;}
   .aoc-eyebrow--light{color:rgba(255,255,255,.72);}
   section.py-5{padding-top:3.75rem!important;padding-bottom:3.75rem!important;}
@@ -164,6 +165,7 @@
   .aoc-navbar .navbar-brand{gap:.5rem!important;}
   .aoc-logo-img{height:30px;}
   .aoc-brand-name{font-size:1rem;}
+  .aoc-brand-since{font-size:.58rem;padding:.12rem .45rem;}
   .aoc-navbar .navbar-toggler,.aoc-navbar .navbar-collapse{display:none!important;}
   .aoc-mobile-nav{display:block;}
   .has-drop .drop-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;padding:.1rem 0 .4rem 1rem;min-width:0;}

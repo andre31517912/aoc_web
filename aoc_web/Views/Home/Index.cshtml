@@ -1,7 +1,7 @@
 @model aoc_web.Controllers.HomeViewModel
 @{ var years = DateTime.Now.Year - 1987;
    string G(string c){ return c switch { "Custom Software"=>"svc-custom","QuickBooks"=>"svc-qb","IT Services"=>"svc-it","Cloud Services"=>"svc-cloud", _=>"svc-custom" }; }
-   ViewData["Description"] = $"Alpha & Omega Computer has provided custom software development, QuickBooks consulting, managed IT services, and AWS cloud solutions for businesses in Greater Los Angeles for over {years} years.";
+   ViewData["Description"] = $"For over {years} years, Alpha & Omega Computer has delivered industry-standard customized ERP systems, warehouse management solutions, and tailored software for wholesalers, distributors, and businesses across industries in Greater Los Angeles.";
 }
 
 @section Head {
@@ -73,9 +73,9 @@
 
 <section class="aoc-hero aoc-particles-host">
   <div class="container">
-    <p class="aoc-eyebrow aoc-eyebrow--light"><span data-i18n="hero.eyebrow">Alpha &amp; Omega Computer &middot; Since 1987</span></p>
-    <h1><span data-i18n="hero.h1a">Custom software and IT,</span><br /><span class="accent"><span data-i18n="hero.h1b">built to outlast the trend cycle.</span></span></h1>
-    <p class="sub mt-3"><span data-i18n="hero.sub">For @years years we&rsquo;ve replaced manual processes, integrated the systems businesses run on, and kept them ahead of their competitors &mdash; from the warehouse floor to the cloud.</span></p>
+    <p class="aoc-eyebrow aoc-eyebrow--light"><span data-i18n="hero.eyebrow">Alpha &amp; Omega Computer</span></p>
+    <h1><span data-i18n="hero.h1a">Industry-standard customized ERP systems</span><br /><span class="accent"><span data-i18n="hero.h1b">and warehouse management solutions.</span></span></h1>
+    <p class="sub mt-3"><span data-i18n="hero.sub">For @years years we&rsquo;ve built customized software solutions for wholesalers and distributors &mdash; and businesses across other industries &mdash; replacing manual processes, integrating the systems you run on, and keeping you ahead of the competition.</span></p>
     <div class="d-flex gap-3 flex-wrap mt-4">
       <a class="btn btn-primary btn-lg px-4" asp-controller="Contact" asp-action="Index"><span data-i18n="hero.cta1">Book a free consult</span></a>
       <a class="btn btn-outline-light btn-lg px-4" asp-controller="Services" asp-action="Index"><span data-i18n="hero.cta2">See what we do</span></a>
