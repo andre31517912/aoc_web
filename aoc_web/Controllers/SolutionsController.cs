@@ -7,9 +7,17 @@ namespace aoc_web.Controllers
     {
         public IActionResult Index()
         {
-            ViewData["Title"] = "I.T. Solutions | Custom Software, Managed IT & Cloud";
-            ViewData["Description"] = "Alpha & Omega Computer provides custom software development, QuickBooks consulting, managed IT services, and AWS cloud solutions for businesses in Greater Los Angeles since 1987.";
-            return View(SampleData.Solutions.Where(s => s.IsActive).OrderBy(s => s.SortOrder).ToList());
+            return View();
+        }
+
+        public IActionResult FoodDistribution()
+        {
+            return View();
+        }
+
+        public IActionResult PackagingTaping()
+        {
+            return View();
         }
 
         public IActionResult Detail(string slug)

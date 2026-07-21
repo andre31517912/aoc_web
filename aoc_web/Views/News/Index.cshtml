@@ -5,6 +5,26 @@
 
 @section Head {
     <meta name="keywords" content="AOC news, Alpha Omega Computer updates, IT industry news, custom software announcements, technology press releases" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "CollectionPage",
+        "name": "AOC Newsroom",
+        "description": "@ViewData["Description"]",
+        "url": "https://aocit.com/News",
+        "publisher": { "@@type": "Organization", "name": "Alpha & Omega Computer", "url": "https://aocit.com" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
+            { "@@type": "ListItem", "position": 2, "name": "Newsroom" }
+        ]
+    }
+    </script>
 }
 <section class="aoc-page-hero py-5 bg-light border-bottom">
     <div class="container"><p class="aoc-eyebrow">AOC Newsroom</p><h1 class="fw-bold">Articles &amp; Press Releases</h1></div>

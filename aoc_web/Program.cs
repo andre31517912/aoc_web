@@ -145,7 +145,8 @@ app.MapGet("/sitemap.xml", async (aoc_web.Data.AocDbContext db, HttpContext ctx)
         ("/Solutions", "0.9", "weekly"),
         ("/Insights", "0.8", "weekly"),
         ("/News", "0.7", "weekly"),
-        ("/Contact", "0.6", "monthly")
+        ("/Contact", "0.6", "monthly"),
+        ("/About/Reviews", "0.6", "monthly")
     };
 
     var services = await db.Services.Where(s => s.IsActive).Select(s => s.Slug).ToListAsync();

@@ -41,7 +41,6 @@ namespace aoc_web.Controllers
 
 
             return View(service);
-            return View(service);
         }
     }
 }

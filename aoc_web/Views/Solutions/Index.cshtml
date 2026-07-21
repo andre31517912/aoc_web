@@ -1,22 +1,19 @@
-@model List<aoc_web.Models.Solution>
 @{
-    ViewData["Title"] = "Solutions";
-    ViewData["Description"] = "Explore AOC's proprietary software solutions — Order Process Lite, Inventory Barcode Solution, and custom-built systems for distribution, warehouse, and inventory management.";
+    ViewData["Title"] = "Industries We Serve | Custom Software for Distribution, Food & Packaging";
+    ViewData["Description"] = "AOC builds custom software and IT solutions for food distribution, packaging, taping, and warehouse operations. See how we help businesses in your industry modernize and scale.";
 }
 
 @section Head {
-    <meta name="keywords" content="order management software, inventory barcode system, warehouse automation, QuickBooks add-on, distribution software, proprietary business software, AOC solutions" />
+    <meta name="keywords" content="food distribution software, packaging industry IT, warehouse management, custom ERP, distribution technology, taping industry software, supply chain automation, Los Angeles IT company" />
     <script type="application/ld+json">
     {
         "@@context": "https://schema.org",
         "@@type": "ItemList",
-        "name": "AOC Software Solutions",
-        "description": "Proprietary software solutions built by Alpha & Omega Computer",
+        "name": "Industries Served by AOC",
+        "description": "Industries where Alpha & Omega Computer delivers custom software and IT solutions",
         "itemListElement": [
-            @for (int i = 0; i < Model.Count; i++)
-            {
-                <text>{ "@@type": "ListItem", "position": @(i + 1), "url": "https://aocit.com/Solutions/Detail/@Model[i].Slug", "name": "@Model[i].Title" }@(i < Model.Count - 1 ? "," : "")</text>
-            }
+            { "@@type": "ListItem", "position": 1, "url": "https://aocit.com/Solutions/FoodDistribution", "name": "Food Distribution" },
+            { "@@type": "ListItem", "position": 2, "url": "https://aocit.com/Solutions/PackagingTaping", "name": "Packaging & Taping" }
         ]
     }
     </script>
@@ -26,38 +23,69 @@
         "@@type": "BreadcrumbList",
         "itemListElement": [
             { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
-            { "@@type": "ListItem", "position": 2, "name": "Solutions" }
+            { "@@type": "ListItem", "position": 2, "name": "Industries" }
         ]
     }
     </script>
 }
 
 <section class="aoc-phero aoc-particles-host"><div class="container">
-  <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; Solutions</p>
-  <p class="aoc-eyebrow aoc-eyebrow--light">AOC Products</p>
-  <h1>Our proprietary solutions</h1>
-  <p class="lead mb-0">Software we built &mdash; and still support &mdash; shaped around how our clients actually work.</p>
+  <p class="crumb mb-2"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;&#8250;&nbsp; Industries</p>
+  <p class="aoc-eyebrow aoc-eyebrow--light">Industries We Serve</p>
+  <h1>Technology built for your industry</h1>
+  <p class="lead mb-0">We don&rsquo;t sell generic software. We study how your industry operates and build systems that fit &mdash; from the warehouse floor to the back office.</p>
 </div></section>
 
-<section class="py-5"><div class="container"><div class="row g-4">
-  @foreach (var sol in Model)
-  {
-    <div class="col-md-6 col-lg-4"><div class="card soft h-100"><div class="card-body p-4">
-      <span class="badge bg-primary mb-2">@sol.Badge</span>
-      <h4 class="h5">@sol.Title</h4><p class="text-muted small mb-0">@sol.Excerpt</p>
+<section class="py-5"><div class="container">
+  <p class="aoc-eyebrow">Our focus</p>
+  <h2 class="fw-bold mb-4">Industries where we&rsquo;ve delivered results</h2>
+  <div class="row g-4">
+
+    <div class="col-md-6"><div class="card soft h-100"><div class="card-body p-4">
+      <span class="badge bg-primary mb-2">Food &amp; Agriculture</span>
+      <h3 class="h5">Food Distribution</h3>
+      <p class="text-muted small">From order intake automation and OCR-driven digitization to procurement consolidation and customer portals &mdash; we built the all-in-one platform that keeps food distributors running through disruption and beyond.</p>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="chip"><span class="dot"></span>Order Management</span>
+        <span class="chip"><span class="dot"></span>OCR Automation</span>
+        <span class="chip"><span class="dot"></span>Inventory Sync</span>
+        <span class="chip"><span class="dot"></span>Customer Portals</span>
+      </div>
     </div><div class="card-footer bg-transparent border-0 px-4 pb-4 d-flex flex-column gap-2">
-      <a class="btn btn-sm btn-outline-primary" asp-controller="Solutions" asp-action="Detail" asp-route-slug="@sol.Slug">Learn more</a>
-      @if (sol.Slug == "order-process-lite")
-      {
-        <a class="btn btn-sm btn-outline-secondary" asp-controller="Insights" asp-action="Article" asp-route-slug="digitizing-afarm-all-in-one-vendor-solution">See a real example &rarr; AFARM</a>
-      }
+      <a class="btn btn-sm btn-outline-primary" asp-controller="Solutions" asp-action="FoodDistribution">Explore food distribution solutions</a>
+      <a class="btn btn-sm btn-outline-secondary" asp-controller="Insights" asp-action="Article" asp-route-slug="digitizing-afarm-opl">Read the AFARM story &rarr;</a>
     </div></div></div>
-  }
-  <div class="col-md-6 col-lg-4"><div class="card soft h-100" style="border-style:dashed;background:#FBFCFF;"><div class="card-body p-4">
-    <span class="badge bg-secondary mb-2">Custom</span><h4 class="h5">Need something bespoke?</h4>
-    <p class="text-muted small">Like QSPAC&rsquo;s OPMS, we build custom systems around your exact workflow on modern technology.</p>
-  </div><div class="card-footer bg-transparent border-0 px-4 pb-4 d-flex flex-column gap-2">
-    <a class="btn btn-sm btn-primary" asp-controller="Contact" asp-action="Index">Talk to us</a>
-    <a class="btn btn-sm btn-outline-secondary" asp-controller="Insights" asp-action="Article" asp-route-slug="built-to-compete-qspac">See a real example &rarr; QSPAC</a>
-  </div></div></div>
-</div></div></section>
+
+    <div class="col-md-6"><div class="card soft h-100"><div class="card-body p-4">
+      <span class="badge bg-primary mb-2">Manufacturing</span>
+      <h3 class="h5">Packaging &amp; Taping</h3>
+      <p class="text-muted small">Custom production management software, real-time order tracking, tailored reporting, and ERP integration &mdash; purpose-built for packaging manufacturers and overlamination operations.</p>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="chip"><span class="dot"></span>OPMS (Custom)</span>
+        <span class="chip"><span class="dot"></span>Custom Reporting</span>
+        <span class="chip"><span class="dot"></span>Order Tracking</span>
+        <span class="chip"><span class="dot"></span>ERP Integration</span>
+      </div>
+    </div><div class="card-footer bg-transparent border-0 px-4 pb-4 d-flex flex-column gap-2">
+      <a class="btn btn-sm btn-outline-primary" asp-controller="Solutions" asp-action="PackagingTaping">Explore packaging &amp; taping solutions</a>
+      <a class="btn btn-sm btn-outline-secondary" asp-controller="Insights" asp-action="Article" asp-route-slug="built-to-compete-qspac">Read the QSPAC story &rarr;</a>
+    </div></div></div>
+
+  </div>
+</div></section>
+
+<section class="py-5 bg-light"><div class="container">
+  <p class="aoc-eyebrow">How we work</p>
+  <h2 class="fw-bold mb-4">Same approach, tailored to your operation</h2>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="card soft h-100"><div class="card-body"><span class="stepn">01</span><h3 class="h6 fw-bold mt-2">Learn your operation</h3><p class="small text-muted mb-0">We start on your floor &mdash; understanding the workflows, bottlenecks, and industry-specific requirements that generic software misses.</p></div></div></div>
+    <div class="col-md-4"><div class="card soft h-100"><div class="card-body"><span class="stepn">02</span><h3 class="h6 fw-bold mt-2">Build what fits</h3><p class="small text-muted mb-0">Custom software where your industry needs it, proven platforms like QuickBooks and AWS where they work. No rip-and-replace.</p></div></div></div>
+    <div class="col-md-4"><div class="card soft h-100"><div class="card-body"><span class="stepn">03</span><h3 class="h6 fw-bold mt-2">Support long-term</h3><p class="small text-muted mb-0">US-based, ongoing support. We maintain and evolve the systems we build as your business and industry change.</p></div></div></div>
+  </div>
+</div></section>
+
+<section class="py-5"><div class="container text-center">
+  <h2 class="fw-bold mb-2">Don&rsquo;t see your industry?</h2>
+  <p class="text-muted mb-4" style="max-width:600px;margin:0 auto;">We&rsquo;ve built custom solutions across distribution, wholesale, manufacturing, and more. If your operation has outgrown generic tools, we can help.</p>
+  <a class="btn btn-primary px-4" asp-controller="Contact" asp-action="Index">Talk to our team</a>
+</div></section>

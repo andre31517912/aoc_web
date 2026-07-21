@@ -1,9 +1,28 @@
 @model List<aoc_web.Models.Testimonial>
-@{ ViewData["Title"] = "Client Reviews"; }
+@{ ViewData["Title"] = "Client Reviews";
+   ViewData["Description"] = "Read verified client reviews of Alpha & Omega Computer — custom software, ERP integration, warehouse automation, and managed IT services for businesses in Greater Los Angeles.";
+}
+
+@section Head {
+    <meta name="keywords" content="AOC client reviews, Alpha Omega Computer testimonials, IT services reviews, custom software reviews, Los Angeles IT company reviews" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://aocit.com/" },
+            { "@@type": "ListItem", "position": 2, "name": "About", "item": "https://aocit.com/About" },
+            { "@@type": "ListItem", "position": 3, "name": "Client Reviews" }
+        ]
+    }
+    </script>
+}
+
 <section class="aoc-page-hero py-5 bg-light border-bottom">
     <div class="container">
         <p class="aoc-eyebrow"><a asp-controller="About" asp-action="Index">About</a> &rsaquo; Reviews</p>
         <h1 class="fw-bold">Client Reviews</h1>
+        <p class="lead text-muted">What our clients say about working with Alpha &amp; Omega Computer.</p>
     </div>
 </section>
 <section class="py-5">
