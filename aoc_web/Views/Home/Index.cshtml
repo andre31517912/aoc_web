@@ -139,17 +139,21 @@
   </div>
 </section>
 
-<section class="py-5 bg-light border-top"><div class="container">
-  <p class="aoc-eyebrow">Featured client story</p>
-  <div class="card soft border-0 shadow-sm glowborder" style="overflow:hidden;"><div class="row g-0">
-    <div class="col-md-4 art-thumb feat-thumb d-flex align-items-start" style="min-height:200px;"><span class="art-tag">Client Story</span></div>
-    <div class="col-md-8"><div class="card-body p-4">
-      <h3 class="h5 fw-bold">Built to Compete: How AOC Modernized QSPAC&rsquo;s Warehouse Operation</h3>
-      <p class="text-muted">From paper records to a modern custom system &mdash; built to scale as the industry catches up.</p>
-      <a class="btn btn-outline-primary btn-sm" asp-controller="Insights" asp-action="Article" asp-route-slug="built-to-compete-qspac">Read the story &rarr;</a>
+@if (Model.FeaturedClientStory != null)
+{
+  var story = Model.FeaturedClientStory;
+  <section class="py-5 bg-light border-top"><div class="container">
+    <p class="aoc-eyebrow">Featured client story</p>
+    <div class="card soft border-0 shadow-sm glowborder" style="overflow:hidden;"><div class="row g-0">
+      <div class="col-md-4 art-thumb feat-thumb d-flex align-items-start" style="min-height:200px;"><span class="art-tag">Client Story</span></div>
+      <div class="col-md-8"><div class="card-body p-4">
+        <h3 class="h5 fw-bold">@story.Title</h3>
+        <p class="text-muted">@story.Summary</p>
+        <a class="btn btn-outline-primary btn-sm" asp-controller="Insights" asp-action="Article" asp-route-slug="@story.Slug">Read the story &rarr;</a>
+      </div></div>
     </div></div>
-  </div></div>
-</div></section>
+  </div></section>
+}
 
 @if (Model.Solutions != null && Model.Solutions.Any())
 {

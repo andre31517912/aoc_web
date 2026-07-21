@@ -78,6 +78,17 @@ namespace aoc_web.Controllers
                     .Where(p => p.IsActive)
                     .OrderBy(p => p.SortOrder).ToList();
 
+            var dbStories = await _db.NewsArticles
+                .Where(n => n.IsPublished && n.Category == "Client Story")
+                .ToListAsync();
+            var sampleStories = SampleData.NewsArticles
+                .Where(n => n.IsPublished && n.Category == "Client Story");
+            vm.FeaturedClientStory = dbStories
+                .Concat(sampleStories)
+                .GroupBy(n => n.Slug).Select(g => g.First())
+                .OrderByDescending(n => n.PublishedAt)
+                .FirstOrDefault();
+
             return View(vm);
         }
 
@@ -90,6 +101,7 @@ namespace aoc_web.Controllers
         public List<Solution> Solutions { get; set; } = new();
         public List<Testimonial> FeaturedTestimonials { get; set; } = new();
         public List<TechPartner> TechPartners { get; set; } = new();
+        public NewsArticle? FeaturedClientStory { get; set; }
         public Dictionary<string, string> ContentBlocks { get; set; } = new();
 
         public string Block(string key)
