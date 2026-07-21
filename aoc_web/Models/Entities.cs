@@ -83,6 +83,7 @@ namespace aoc_web.Models
         [MaxLength(150)] public string? Author { get; set; }
         [MaxLength(50)] public string? Category { get; set; }
         public DateTime? PublishedAt { get; set; }
+        [NotMapped] public string? ImageUrl { get; set; }
         public bool IsPublished { get; set; } = false;
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }

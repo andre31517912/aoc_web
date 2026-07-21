@@ -68,6 +68,7 @@ namespace aoc_web.Controllers
             var builtIn = BuiltInArticles();
 
             // Merge all published sources and dedupe by slug, preferring DB entries when present.
+            var imageMap = fromSample.Where(n => n.ImageUrl != null).ToDictionary(n => n.Slug, n => n.ImageUrl!);
             var list = fromDb
                 .Concat(fromSample)
                 .Concat(builtIn)
@@ -76,6 +77,9 @@ namespace aoc_web.Controllers
                 .Select(g => g.First())
                 .OrderByDescending(n => n.PublishedAt)
                 .ToList();
+            foreach (var a in list)
+                if (a.ImageUrl == null && imageMap.TryGetValue(a.Slug, out var url))
+                    a.ImageUrl = url;
 
             return View(list);
         }

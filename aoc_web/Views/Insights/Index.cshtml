@@ -50,7 +50,7 @@
         <div class="col-sm-6 ins-item" data-cat="@a.Category">
           <a asp-controller="Insights" asp-action="Article" asp-route-slug="@a.Slug" class="text-decoration-none">
             <div class="art-card">
-              <div class="@thumbClass"><span class="art-tag">@a.Category</span></div>
+              <div class="@thumbClass" @if(!string.IsNullOrEmpty(a.ImageUrl)){<text>style="background:url('@a.ImageUrl') center/cover no-repeat;"</text>}><span class="art-tag">@a.Category</span></div>
               <div class="p-3">
                 <small class="text-muted">@(a.PublishedAt?.ToString("MMMM d, yyyy") ?? "Coming soon")</small>
                 <h5 class="h6 fw-bold mt-1 text-dark">@a.Title</h5>
