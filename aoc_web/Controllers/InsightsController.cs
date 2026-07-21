@@ -101,6 +101,10 @@ namespace aoc_web.Controllers
             ViewBag.Recent = recent;
 
             ViewData["Title"] = article.Title;
+
+            if (slug == "built-to-compete-qspac")
+                ViewData["og:image"] = "https://aocit.com/images/qspac-lamination.png";
+
             return View(article);
         }
     }
