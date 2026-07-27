@@ -167,6 +167,20 @@
     </div>
 </footer>
 
+<button id="aocChatToggle" class="aoc-chat-toggle" aria-label="Chat with us">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+</button>
+<div id="aocChatPanel" class="aoc-chat-panel" style="display:none;">
+  <div class="aoc-chat-header">
+    <img src="/images/AOC_Logo.png" alt="" style="width:26px;" />
+    <span>AOC Assistant</span>
+    <button id="aocChatClose" class="aoc-chat-close" aria-label="Close chat">&times;</button>
+  </div>
+  <div id="aocChatWidget"></div>
+</div>
+
 <script src="~/lib/jquery/jquery.min.js"></script>
 <script src="~/lib/bootstrap/js/bootstrap.bundle.js"></script>
 <script src="https://unpkg.com/jszip/dist/jszip.min.js"></script>
@@ -175,5 +189,66 @@
 <script src="~/js/site.js" asp-append-version="true"></script>
 <script src="~/js/aoc-enhance.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts", required: false)
+<script>
+(function(){
+  var sid=sessionStorage.getItem('aoc_csid');
+  if(!sid){sid=Date.now().toString(36)+Math.random().toString(36).substr(2,5);sessionStorage.setItem('aoc_csid',sid);}
+  var hist=[],chat=null,isOpen=false;
+  var btn=document.getElementById('aocChatToggle'),panel=document.getElementById('aocChatPanel');
+  var bot={id:'aoc',name:'AOC Assistant',iconUrl:'/images/AOC_Logo.png'};
+
+  btn.onclick=function(){
+    isOpen=!isOpen;
+    panel.style.display=isOpen?'flex':'none';
+    btn.classList.toggle('active',isOpen);
+    if(isOpen&&!chat)initChat();
+  };
+  document.getElementById('aocChatClose').onclick=function(){
+    isOpen=false;panel.style.display='none';btn.classList.remove('active');
+  };
+
+  function initChat(){
+    chat=$('#aocChatWidget').kendoChat({
+      sendMessage:function(e){send(e.message.text);},
+      messages:{placeholder:'Ask us anything...'}
+    }).data('kendoChat');
+    appendBotBubble("Hi! I'm AOC's virtual assistant. I can help you find the right technology solution for your business. What brings you here today?");
+  }
+
+  function linkify(text){
+    return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" style="color:#60A5FA;text-decoration:underline;">$1</a>');
+  }
+  function appendBotBubble(text){
+    var html=linkify(text);
+    var listEl=chat.element.find('.k-message-list-content');
+    var ts=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+    var group='<div class="k-message-group k-message-group-receiver k-no-avatar">'
+      +'<div class="k-message"><div class="k-chat-bubble k-bubble"><div class="k-bubble-content">'
+      +'<span class="k-chat-bubble-text">'+html+'</span></div></div></div></div>';
+    listEl.append(group);
+    var msgList=chat.element.find('.k-message-list');
+    msgList.scrollTop(msgList[0].scrollHeight);
+  }
+  function renderBot(text){
+    appendBotBubble(text);
+  }
+  function send(text){
+    hist.push({role:'user',text:text});
+    fetch('/Chat/Send',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({sessionId:sid,messages:hist})
+    })
+    .then(function(r){return r.json();})
+    .then(function(d){
+      hist.push({role:'assistant',text:d.reply});
+      renderBot(d.reply);
+    })
+    .catch(function(){
+      renderBot('Sorry, having trouble connecting. Please call us at (626) 369-8600.');
+    });
+  }
+})();
+</script>
 </body>
 </html>

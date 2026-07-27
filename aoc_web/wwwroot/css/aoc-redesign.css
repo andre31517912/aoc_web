@@ -184,3 +184,48 @@
   .drop-caret{display:none;}
   .aoc-navbar .nav-link.active::after{display:none;}
 }
+
+/* ── Chat widget ── */
+.aoc-chat-toggle{position:fixed;bottom:24px;right:24px;z-index:9000;width:56px;height:56px;border-radius:50%;background:var(--aoc-blue);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(59,130,246,.4);transition:transform .2s,box-shadow .2s;}
+.aoc-chat-toggle:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(59,130,246,.5);}
+.aoc-chat-toggle.active{background:#1e40af;}
+.aoc-chat-panel{position:fixed;bottom:92px;right:24px;z-index:9000;width:380px;height:min(480px,calc(100vh - 120px));border-radius:16px;background:var(--aoc-surface);border:1px solid var(--aoc-border);box-shadow:0 8px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden;}
+.aoc-chat-header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:rgba(59,130,246,.08);border-bottom:1px solid var(--aoc-border);color:var(--aoc-ink);font-family:var(--aoc-font-display);font-weight:600;font-size:.95rem;}
+.aoc-chat-close{margin-left:auto;background:none;border:none;color:var(--aoc-text-muted);font-size:1.4rem;cursor:pointer;line-height:1;padding:0 4px;}
+.aoc-chat-close:hover{color:var(--aoc-ink);}
+#aocChatWidget{flex:1;min-height:0;}
+
+/* Kendo Chat dark overrides */
+.aoc-chat-panel .k-chat,.aoc-chat-panel .k-chat.k-chat{background:var(--aoc-surface)!important;border:none!important;height:100%!important;font-family:var(--aoc-font-text)!important;border-radius:0 0 16px 16px!important;overflow:hidden!important;}
+.aoc-chat-panel .k-message-list,.aoc-chat-panel .k-message-list-content{background:var(--aoc-surface)!important;}
+.aoc-chat-panel .k-dropzone,.aoc-chat-panel .k-upload-dropzone{background:var(--aoc-surface-alt)!important;border-top:1px solid var(--aoc-border)!important;border-radius:0 0 16px 16px!important;}
+.aoc-chat-panel .k-prompt-box,.aoc-chat-panel .k-message-box,.aoc-chat-panel .k-message-box-wrapper{background:transparent!important;border:none!important;}
+.aoc-chat-panel .k-prompt-box .k-input-inner,.aoc-chat-panel .k-input-inner,.aoc-chat-panel .k-prompt-box textarea{color:#fff!important;background:transparent!important;caret-color:#fff!important;}
+.aoc-chat-panel .k-prompt-box .k-input-inner::placeholder{color:var(--aoc-text-muted)!important;}
+.aoc-chat-panel .k-bubble{background:rgba(59,130,246,.15)!important;color:var(--aoc-ink)!important;border-radius:14px!important;font-size:.88rem!important;line-height:1.5!important;}
+.aoc-chat-panel .k-message.k-alt .k-bubble{background:var(--aoc-blue)!important;color:#fff!important;}
+.aoc-chat-panel .k-message-author{color:var(--aoc-text-muted)!important;font-size:.75rem!important;}
+.aoc-chat-panel .k-timestamp,.aoc-chat-panel .k-message-time{color:var(--aoc-text-muted)!important;}
+.aoc-chat-panel .k-quick-reply{border-color:var(--aoc-blue)!important;color:var(--aoc-blue)!important;background:transparent!important;border-radius:20px!important;font-size:.82rem!important;}
+.aoc-chat-panel .k-quick-reply:hover{background:rgba(59,130,246,.1)!important;}
+.aoc-chat-panel .k-button{color:var(--aoc-text-muted)!important;background:transparent!important;border:none!important;}
+.aoc-chat-panel .k-button:hover{color:var(--aoc-blue)!important;}
+.aoc-chat-panel .k-avatar{display:none!important;}
+.aoc-chat-panel .k-prompt-box-affix{background:transparent!important;}
+.aoc-chat-panel .k-upload,.aoc-chat-panel .k-upload-button-wrap,.aoc-chat-panel .k-speech-to-text-button,.aoc-chat-panel .k-button-clear{display:none!important;}
+.aoc-chat-panel .k-prompt-box-header{display:none!important;}
+.aoc-chat-panel .k-prompt-box-affix{display:flex!important;align-items:center!important;justify-content:flex-end!important;padding:4px 8px!important;}
+.aoc-chat-panel .k-prompt-box-affix .k-spacer{display:none!important;}
+.aoc-chat-panel .k-prompt-box-affix .k-rounded-full{background:var(--aoc-blue)!important;color:#fff!important;border:none!important;opacity:1!important;}
+.aoc-chat-panel .k-prompt-box-affix .k-rounded-full.k-disabled{opacity:.4!important;}
+.aoc-chat-panel .k-message-info{opacity:.5;font-size:.7rem!important;}
+.aoc-chat-panel .k-bubble a{color:#60A5FA!important;text-decoration:underline!important;}
+.aoc-chat-panel .k-bubble a:hover{color:#93C5FD!important;}
+
+@media(max-width:480px){
+  .aoc-chat-panel{width:calc(100vw - 16px);right:8px;bottom:88px;height:60vh;}
+}
+@media(max-width:991.98px){
+  .aoc-chat-toggle{bottom:80px;}
+  .aoc-chat-panel{bottom:148px;}
+}

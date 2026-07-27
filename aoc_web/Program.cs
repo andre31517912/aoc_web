@@ -28,6 +28,7 @@ builder.Services.AddAuthorization(o =>
     o.AddPolicy("AdminPolicy", p => p.RequireAuthenticatedUser()));
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddMemoryCache();
+builder.Services.AddHttpClient();
 builder.Services.AddScoped<aoc_web.Services.ContentBlockService>();
 
 var app = builder.Build();
@@ -102,10 +103,34 @@ WHERE TABLE_SCHEMA = DATABASE()
 
             db.SaveChanges();
         }
+
+        cmd.CommandText = @"
+CREATE TABLE IF NOT EXISTS ChatLeads (
+    Id INT AUTO_INCREMENT PRIMARY KEY,
+    SessionId VARCHAR(100) NOT NULL,
+    Industry VARCHAR(200) NULL,
+    Location VARCHAR(200) NULL,
+    Needs VARCHAR(500) NULL,
+    CompanyName VARCHAR(200) NULL,
+    Email VARCHAR(254) NULL,
+    Phone VARCHAR(30) NULL,
+    IpAddress VARCHAR(45) NULL,
+    CreatedAt DATETIME NOT NULL,
+    UpdatedAt DATETIME NOT NULL
+);";
+        cmd.ExecuteNonQuery();
+
+        cmd.CommandText = @"SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ChatLeads' AND COLUMN_NAME='Email';";
+        if (Convert.ToInt32(cmd.ExecuteScalar() ?? 0) == 0)
+        {
+            cmd.CommandText = "ALTER TABLE ChatLeads ADD COLUMN Email VARCHAR(254) NULL, ADD COLUMN Phone VARCHAR(30) NULL;";
+            cmd.ExecuteNonQuery();
+        }
     }
     catch (Exception ex)
     {
-        app.Logger.LogWarning(ex, "Unable to apply NewsArticles startup schema/seed patch.");
+        app.Logger.LogWarning(ex, "Unable to apply startup schema/seed patch.");
     }
 }
 

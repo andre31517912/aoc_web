@@ -15,6 +15,7 @@ namespace aoc_web.Data
         public DbSet<Solution> Solutions { get; set; }
         public DbSet<TechPartner> TechPartners { get; set; }
         public DbSet<NewsArticle> NewsArticles { get; set; }
+        public DbSet<ChatLead> ChatLeads { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

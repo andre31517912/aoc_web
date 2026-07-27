@@ -116,6 +116,22 @@ namespace aoc_web.Models
         public DateTime SubmittedAt { get; set; }
     }
 
+    [Table("ChatLeads")]
+    public class ChatLead
+    {
+        [Key] public int Id { get; set; }
+        [MaxLength(100)] public string SessionId { get; set; } = string.Empty;
+        [MaxLength(200)] public string? Industry { get; set; }
+        [MaxLength(200)] public string? Location { get; set; }
+        [MaxLength(500)] public string? Needs { get; set; }
+        [MaxLength(200)] public string? CompanyName { get; set; }
+        [MaxLength(254)] public string? Email { get; set; }
+        [MaxLength(30)] public string? Phone { get; set; }
+        [MaxLength(45)] public string? IpAddress { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+    }
+
     [Table("ContentBlocks")]
     public class ContentBlock
     {
